@@ -7,6 +7,10 @@
 - Extension traduisible : page d’accueil, menus, boîtes de saisie, commandes et paramètres suivent la langue d’affichage de VS Code. L’anglais reste la langue par défaut.
 - Traduction française complète de l’interface et du fichier readme.
 
+### Correction
+
+- Les paramètres de largeur et de hauteur de la page n’affichent plus d’erreur pour des tailles valides comme `1280px` ou `90%`.
+
 ## 0.1.0
 
 Première version.
