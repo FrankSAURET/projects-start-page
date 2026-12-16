@@ -1,12 +1,19 @@
-# Changelog
+# Historique des modifications
+
+## 0.2.0 (prochaine publication)
+
+### Nouveauté
+
+- Extension traduisible : page d’accueil, menus, boîtes de saisie, commandes et paramètres suivent la langue d’affichage de VS Code. L’anglais reste la langue par défaut.
+- Traduction française complète de l’interface et du fichier readme.
 
 ## 0.1.0
 
-First release.
+Première version.
 
-- Start page that opens when VS Code starts without a folder.
-- Projects folder as a tree: groups expand, projects open in one click, subfolders load on demand.
-- Recent projects as a grid that fills the height of the projects folder, with search, sort, pins, notes, colour tags and custom icons.
-- Keyboard control: 1-9 to open, arrows to move, / to search.
-- Remote, WSL and multi-root projects reopen as they were.
-- Settings for the grid, page width and height (px or %), header text and new-window triggers.
+- Page d’accueil affichée au démarrage de VS Code sans dossier ouvert.
+- Dossier de projets sous forme d’arborescence : les groupes se déplient, les projets s’ouvrent en un clic et les sous-dossiers sont chargés à la demande.
+- Projets récents dans une grille qui s’adapte à la hauteur du dossier de projets, avec recherche, tri, épingles, notes, couleurs et icônes personnalisées.
+- Navigation au clavier : 1-9 pour ouvrir, flèches pour se déplacer, / pour rechercher.
+- Les projets distants, WSL et multi-racines sont rouverts comme auparavant.
+- Paramètres de la grille, de la largeur et de la hauteur de la page (px ou %), du texte d’en-tête et des options d’ouverture dans une nouvelle fenêtre.

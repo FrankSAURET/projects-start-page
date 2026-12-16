@@ -1,102 +1,102 @@
 # Projects Start Page
 
-**A start page for VS Code that shows your whole projects folder next to your recent projects.**
+**Une page d’accueil pour VS Code qui affiche votre dossier de projets à côté de vos projets récents.**
 
-VS Code's own welcome page lists a handful of recent folders. The start page opens when VS Code starts without a folder and gives you everything at once: your projects folder as a tree, and your recent projects as a searchable grid you can pin, tag and annotate.
+La page d’accueil intégrée à VS Code ne présente que quelques dossiers récents. Cette extension ouvre sa propre page lorsque VS Code démarre sans dossier et rassemble tout au même endroit : l’arborescence de votre dossier de projets et une grille consultable de vos projets récents, que vous pouvez épingler, étiqueter et annoter.
 
-**Out of the box**
+**Configuration initiale**
 
-![Projects Start Page out of the box: the projects folder tree on the left, recent projects in a grid on the right](images/screenshot-plain.png)
+![Projects Start Page : arborescence des projets à gauche et grille des projets récents à droite](images/screenshot-plain.png)
 
-**With pins, notes, colour tags and icons**
+**Avec épingles, notes, étiquettes de couleur et icônes**
 
-![Projects Start Page with pinned projects, notes, colour tags and custom icons](images/screenshot-customised.png)
+![Projects Start Page avec des projets épinglés, des notes, des couleurs et des icônes personnalisées](images/screenshot-customised.png)
 
-## Features
+## Fonctionnalités
 
-- **Your projects folder as a tree.** Open anything in it, not only what you opened recently. Groups (folders that only hold other folders) expand; projects open with one click.
-- **Recent projects in a grid.** By default the rows fill the height of the projects folder before a new page starts; you can also set a fixed number of columns and rows.
-- **Search** by name, location, note or remote host, across every recent project.
-- **Sort** by recently opened, name or location.
-- **Pin** projects to the top. Pins stay even after VS Code drops a project from its recent list.
-- **Notes and colour tags** on each project, shown on the card and included in search.
-- **Custom icons**: an emoji, short text, or an image. Without one, it uses `icon.png`, `logo.svg`, `favicon.ico` and similar files it finds in the project.
-- **Remote and multi-root projects** (SSH, WSL, Dev Containers, Codespaces, `.code-workspace` files) reopen exactly as they were.
-- **New Project** creates a folder in your projects folder and opens it.
-- **Keyboard first**: open any card with `1`-`9`, move with the arrows, search with `/`.
+- **Votre dossier de projets sous forme d’arborescence.** Ouvrez tout ce qu’il contient, même les projets que vous n’avez pas ouverts récemment. Les groupes (dossiers ne contenant que d’autres dossiers) se déplient ; un clic ouvre un projet.
+- **Projets récents dans une grille.** Par défaut, les lignes remplissent la hauteur du dossier de projets avant de commencer une nouvelle page. Vous pouvez aussi définir un nombre fixe de colonnes et de lignes.
+- **Recherche** par nom, emplacement, note ou hôte distant, parmi tous les projets récents.
+- **Tri** par date d’ouverture, nom ou emplacement.
+- **Épinglage** des projets en haut de la liste. Les épingles restent même si VS Code retire un projet de sa liste récente.
+- **Notes et étiquettes de couleur** sur chaque projet, affichées sur sa carte et prises en compte par la recherche.
+- **Icônes personnalisées** : emoji, texte court ou image. Sinon, l’extension utilise les fichiers `icon.png`, `logo.svg`, `favicon.ico` et similaires trouvés dans le projet.
+- **Projets distants et multi-racines** (SSH, WSL, conteneurs de développement, Codespaces, fichiers `.code-workspace`) rouverts exactement comme ils étaient.
+- **Nouveau projet** crée un dossier dans votre dossier de projets et l’ouvre.
+- **Utilisation au clavier** : ouvrez une carte avec `1` à `9`, déplacez-vous avec les flèches et lancez la recherche avec `/`.
 
-Pins, notes, colours and the sort order follow you between machines with Settings Sync.
+Les épingles, notes, couleurs et le mode de tri sont synchronisés entre vos machines avec Settings Sync.
 
-## Getting started
+## Pour commencer
 
-1. Install Projects Start Page.
-2. Set `projectsStartPage.projectsRoot` to the folder that holds your projects (for example `C:\Projects` or `~/code`). If it is empty, it uses VS Code's `files.dialog.defaultPath`, then your home folder.
-3. Open a new window. The start page appears whenever VS Code starts without a folder. You can also run **Projects Start Page: Show Start Page** from the Command Palette.
+1. Installez Projects Start Page.
+2. Définissez `projectsStartPage.projectsRoot` sur le dossier contenant vos projets (par exemple `C:\Projects` ou `~/code`). Si le paramètre est vide, l’extension utilise `files.dialog.defaultPath` de VS Code, puis votre dossier personnel.
+3. Ouvrez une nouvelle fenêtre. La page d’accueil apparaît à chaque démarrage de VS Code sans dossier. Vous pouvez aussi exécuter **Projects Start Page : Afficher la page d’accueil** depuis la palette de commandes.
 
-On first run, the extension sets `workbench.startupEditor` to `none` so VS Code's own welcome page does not open as well.
+Au premier lancement, l’extension définit `workbench.startupEditor` sur `none` afin que la page d’accueil de VS Code ne s’ouvre pas en même temps.
 
-## Using it
+## Utilisation
 
-### Projects folder (left)
+### Dossier de projets (à gauche)
 
-- Click a **project** to open it. If it has subfolders, its arrow expands it so you can open a subfolder directly.
-- Click a **group** to expand it; double-click opens the group folder itself.
-- Type in the filter box to narrow the tree. `Enter` opens the first match.
+- Cliquez sur un **projet** pour l’ouvrir. S’il contient des sous-dossiers, sa flèche permet de les déplier et d’ouvrir directement un sous-dossier.
+- Cliquez sur un **groupe** pour le déplier ; double-cliquez pour ouvrir le dossier du groupe lui-même.
+- Saisissez du texte dans le filtre pour réduire l’arborescence. `Entrée` ouvre le premier résultat.
 
-A folder counts as a project when it contains files or a `.git`/`.vscode` folder. A folder that holds only other folders is a group.
+Un dossier est considéré comme un projet s’il contient des fichiers ou un marqueur de dépôt tel que `.git` ou `.vscode`. Un dossier qui ne contient que d’autres dossiers est considéré comme un groupe.
 
-### Recent projects (right)
+### Projets récents (à droite)
 
-| Key | Action |
+| Touche | Action |
 |---|---|
-| Arrows, Home, End, PgUp, PgDn | Move between cards and pages |
-| `1`-`9` | Open the project in that slot |
-| `Shift`+`1`-`9` | Open it in a new window |
-| `Enter` | Open the focused project (`Ctrl`+`Enter`: new window) |
-| `P` | Pin or unpin |
-| `T` | Edit note and colour |
-| `Delete` | Remove a missing project from recents |
-| `/` | Search |
+| Flèches, Début, Fin, Page précédente, Page suivante | Naviguer entre les cartes et les pages |
+| `1` à `9` | Ouvrir le projet correspondant à cette position |
+| `Maj` + `1` à `9` | Ouvrir le projet dans une nouvelle fenêtre |
+| `Entrée` | Ouvrir le projet sélectionné (`Ctrl` + `Entrée` : nouvelle fenêtre) |
+| `P` | Épingler ou désépingler |
+| `T` | Modifier la note et la couleur |
+| `Suppr` | Retirer des projets récents un projet manquant |
+| `/` | Rechercher |
 
-Right-click any project for the same actions, plus **Reveal in File Explorer**, **Set Icon...** and **Remove from Recents**. Middle-click or `Ctrl`+click opens a project in a new window.
+Faites un clic droit sur un projet pour accéder aux mêmes actions, ainsi qu’à **Afficher dans l’Explorateur de fichiers**, **Choisir une icône...** et **Retirer des éléments récents**. Un clic du milieu ou `Ctrl` + clic ouvre un projet dans une nouvelle fenêtre.
 
-The gear in the top right corner opens the settings and the feedback links.
+L’engrenage en haut à droite ouvre les paramètres et les liens de commentaires.
 
-## Settings
+## Paramètres
 
-| Setting | Default | Description |
+| Paramètre | Valeur par défaut | Description |
 |---|---|---|
-| `projectsStartPage.projectsRoot` | `""` | Folder shown in the left column. Empty uses `files.dialog.defaultPath`, then your home folder. |
-| `projectsStartPage.grid.columns` | `3` | Columns in the recent projects grid. |
-| `projectsStartPage.grid.rows` | `"auto"` | Rows in the grid: `auto` fills the height of the projects folder, or a fixed number from 1 to 12. |
-| `projectsStartPage.layout.maxWidth` | `"1280px"` | Maximum page width: pixels (`1280px`) or percent of the window (`90%`). |
-| `projectsStartPage.layout.maxHeight` | `"720px"` | Maximum height of the projects folder: pixels or percent of the window (`80%`). Below that it fills the free height of the window. |
-| `projectsStartPage.layout.recentAlign` | `"center"` | Where a shorter Recent Projects column sits beside the projects folder: `top`, `center` or `bottom`. |
-| `projectsStartPage.header.show` | `true` | Show the heading and subheading. |
-| `projectsStartPage.header.title` | `"Welcome to VS Code"` | Heading text. Empty hides it. |
-| `projectsStartPage.header.subtitle` | `"Pick up a recent project, or find one in ${projectsRoot}"` | Subheading text. `${projectsRoot}` becomes your projects folder. Empty hides it. |
-| `projectsStartPage.newWindowTriggers` | `["modifierClick", "middleClick"]` | Ways to open in a new window: `button`, `modifierClick` (Ctrl/Cmd+click), `middleClick`. |
-| `projectsStartPage.projectIcons` | `{}` | Icon per folder path: an emoji, short text, or image path. Easiest to set by right-clicking a project. |
+| `projectsStartPage.projectsRoot` | `""` | Dossier affiché dans la colonne de gauche. Si vide, utilise `files.dialog.defaultPath`, puis votre dossier personnel. |
+| `projectsStartPage.grid.columns` | `3` | Nombre de colonnes de la grille des projets récents. |
+| `projectsStartPage.grid.rows` | `"auto"` | Nombre de lignes : `auto` adapte la grille à la hauteur du dossier de projets, ou choisissez une valeur de 1 à 12. |
+| `projectsStartPage.layout.maxWidth` | `"1280px"` | Largeur maximale de la page : en pixels (`1280px`) ou en pourcentage de la fenêtre (`90%`). |
+| `projectsStartPage.layout.maxHeight` | `"720px"` | Hauteur maximale du dossier de projets : en pixels ou en pourcentage de la fenêtre (`80%`). En dessous de cette limite, il occupe l’espace libre de la fenêtre. |
+| `projectsStartPage.layout.recentAlign` | `"center"` | Position de la colonne des projets récents, plus courte : `top`, `center` ou `bottom`. |
+| `projectsStartPage.header.show` | `true` | Afficher le titre et le sous-titre. |
+| `projectsStartPage.header.title` | `"Bienvenue dans VS Code"` | Texte du titre. Vide, il est masqué. |
+| `projectsStartPage.header.subtitle` | `"Reprenez un projet récent ou trouvez-en un dans ${projectsRoot}"` | Texte du sous-titre. `${projectsRoot}` est remplacé par le chemin du dossier de projets. Vide, il est masqué. |
+| `projectsStartPage.newWindowTriggers` | `["modifierClick", "middleClick"]` | Façons d’ouvrir dans une nouvelle fenêtre : `button`, `modifierClick` (Ctrl/Cmd + clic) ou `middleClick`. |
+| `projectsStartPage.projectIcons` | `{}` | Icône par dossier : emoji, texte court ou chemin d’image. Le plus simple est de faire un clic droit sur un projet. |
 
-## Feedback and contributing
+## Commentaires et contributions
 
-Found a bug or have an idea? [Open an issue](https://github.com/jwlei/projects-start-page/issues). Pull requests are welcome: see [the repository](https://github.com/jwlei/projects-start-page).
+Vous avez trouvé un problème ou une idée ? [Ouvrez une issue](https://github.com/jwlei/projects-start-page/issues). Les demandes de tirage sont les bienvenues : consultez [le dépôt](https://github.com/jwlei/projects-start-page).
 
-You can also click the gear on the start page, or run **Projects Start Page: Report an Issue or Suggest a Feature**.
+Vous pouvez aussi cliquer sur l’engrenage de la page d’accueil ou exécuter **Projects Start Page : Signaler un problème ou suggérer une fonctionnalité**.
 
-To build it yourself:
+Pour compiler le projet :
 
 ```sh
 npm install
-npm test        # compiles and runs the unit tests
+npm test        # compile le projet et exécute les tests unitaires
 ```
 
-Then press `F5` in VS Code to start an Extension Development Host.
+Appuyez ensuite sur `F5` dans VS Code pour lancer un hôte de développement d’extension.
 
-## Credits
+## Crédits
 
-Based on [Custom Welcome Page](https://github.com/SublimeAli/visualstudiocode-welcome-page) by Ali Madjaji (MIT).
+Basé sur [Custom Welcome Page](https://github.com/SublimeAli/visualstudiocode-welcome-page) d’Ali Madjaji (MIT).
 
-## License
+## Licence
 
 [MIT](LICENSE.txt)
