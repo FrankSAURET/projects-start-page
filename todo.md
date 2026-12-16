@@ -2,6 +2,11 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.7
+
+1. ✅ Ordre personnalisé des épinglés (`pinOrder`) : flèches sur les cartes ou `Alt` + `Maj` + flèche gauche/droite. Prioritaire sur le tri, effacé au désépinglage.
+2. ✅ Toutes les cartes sont numérotées, plus seulement les neuf premières.
+
 # v0.1.0.6
 
 1. ✅ Bouton « maison » tout à gauche de la barre d’état (`src/statusBarButton.ts`), masquable par `statusBar.show` (`true` par défaut).

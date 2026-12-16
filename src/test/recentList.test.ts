@@ -25,6 +25,31 @@ test('pinned projects come first in every sort', () => {
     }
 });
 
+test('custom pin order overrides the selected sort, while new pins follow it', () => {
+    const some = [
+        project('first', 3, { pinned: true, pinOrder: 1 }),
+        project('second', 2, { pinned: true, pinOrder: 0 }),
+        project('new-b', 1, { pinned: true }),
+        project('new-a', 0, { pinned: true }),
+        project('unpinned', 4)
+    ];
+    assert.deepEqual(names(list.arrange(some, { sort: 'name-asc' })), ['second', 'first', 'new-a', 'new-b', 'unpinned']);
+    assert.deepEqual(names(list.arrange(some, { sort: 'name-desc', query: 'first' })), ['first']);
+    assert.deepEqual(names(list.arrange(some, { sort: 'recent' })), ['second', 'first', 'new-a', 'new-b', 'unpinned']);
+});
+
+test('moving pins uses the full order, including hidden pins and other pages', () => {
+    const some = Array.from({ length: 15 }, (_, i) =>
+        project(`p${i}`, i, { uri: `p${i}`, pinned: true, missing: i === 9 }));
+    const moved = list.movePin(some, 'recent', 'p10', -1);
+    assert.deepEqual(moved.slice(8, 12), ['p8', 'p10', 'p9', 'p11']);
+    assert.equal(moved.length, 15);
+    assert.equal(list.movePin(some, 'recent', 'p0', -1), undefined);
+    assert.equal(list.movePin(some, 'recent', 'p14', 1), undefined);
+    assert.equal(list.movePin(some, 'recent', 'missing', 1), undefined);
+    assert.equal(some[9].name, 'p9');
+});
+
 test('sorts by recency, by name with natural numbers, and by location', () => {
     assert.deepEqual(names(list.arrange(projects, { sort: 'recent' })), ['kept', 'zeta', 'Alpha', 'mod2', 'mod10', 'api']);
     assert.deepEqual(names(list.arrange(projects, { sort: 'name-asc' })), ['kept', 'Alpha', 'api', 'mod2', 'mod10', 'zeta']);

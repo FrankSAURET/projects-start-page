@@ -291,6 +291,23 @@ select {
     display: none;
 }
 
+.card-move-earlier,
+.card-move-later {
+    visibility: hidden;
+}
+
+.project-card:hover .card-move-earlier,
+.project-card:hover .card-move-later,
+.project-card:focus-within .card-move-earlier,
+.project-card:focus-within .card-move-later {
+    visibility: visible;
+}
+
+.card-button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
 .project-card:hover .card-new-window,
 .project-card:focus-within .card-new-window {
     display: flex;

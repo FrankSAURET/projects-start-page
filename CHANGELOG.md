@@ -13,9 +13,11 @@
 - Nouveau paramètre `iconBackground` : couleur sous les icônes des cartes. Blanc par défaut, pour que les icônes sombres restent visibles ; `auto` rétablit la couleur du thème.
 - Deux filtres dans la liste de tri des projets récents : « Masquer les introuvables » et « Épinglés seulement ». Ils correspondent aux nouveaux paramètres `recent.hideMissing` et `recent.pinnedOnly`, désactivés par défaut.
 - Bouton « maison » à gauche de la barre d’état : ouvre la page d’accueil à tout moment, même avec un projet ouvert. Le nouveau paramètre `statusBar.show` permet de le masquer.
+- Projets épinglés réorganisables, avec les flèches de chaque carte ou `Alt` + `Maj` + flèche gauche ou droite. L’ordre choisi est conservé et passe avant le tri.
 
 ### Modification
 
+- Toutes les cartes portent leur numéro dans la page ; les touches 1 à 9 ouvrent toujours les neuf premières.
 - Colonne du dossier de projets réduite d’un tiers ; la place gagnée revient aux cartes.
 - La grille affiche sept lignes de projets par défaut. La valeur `auto` de `grid.rows` rétablit l’ancien comportement.
 - Dans une fenêtre distante (SSH, WSL, conteneur), l’extension s’exécute sur votre machine et non plus sur l’hôte distant.

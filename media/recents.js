@@ -31,10 +31,14 @@
     let arranged = []; // all matches, in display order
     let visible = [];  // the current page; keys 1-9 address its first nine
     let lastFocusIndex = 0;
+    let reorderPending = false;
+    let reorderFocusUri;
 
     const FOLDER_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 7V17C3 18.1046 3.89543 19 5 19H19C20.1046 19 21 18.1046 21 17V9C21 7.89543 20.1046 7 19 7H12L10 5H5C3.89543 5 3 5.89543 3 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const PIN_SVG = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M9.5 1.5L14.5 6.5L11 8L8 11L8.5 13.5L2.5 7.5L5 8L8 5L9.5 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 11L1.5 14.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
     const NEW_WINDOW_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="4.5" width="10" height="10" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5H14.5V8M14.5 1.5L8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const EARLIER_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const LATER_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     search.value = state.query;
     sortSelect.value = sort;
@@ -102,7 +106,7 @@
         el.title = (p.remote ? p.remote + '  ' : '') + p.location;
         el.setAttribute('data-vscode-context', menuContext(p));
 
-        if (index < 9) { el.append(element('span', 'card-key', String(index + 1))); }
+        el.append(element('span', 'card-key', String(index + 1)));
         el.append(iconElement(p.icon));
 
         const info = element('div', 'project-info');
@@ -121,6 +125,15 @@
         el.append(info);
 
         const buttons = element('div', 'card-buttons');
+        if (p.pinned) {
+            const pins = L.arrange(app.projects, { sort }).filter(project => project.pinned);
+            const pinIndex = pins.findIndex(project => project.uri === p.uri);
+            const earlier = cardButton('card-move-earlier', EARLIER_SVG, messages.movePinEarlier);
+            const later = cardButton('card-move-later', LATER_SVG, messages.movePinLater);
+            earlier.disabled = reorderPending || pinIndex === 0;
+            later.disabled = reorderPending || pinIndex === pins.length - 1;
+            buttons.append(earlier, later);
+        }
         if (app.showNewWindowButton && !p.missing) {
             buttons.append(cardButton('card-new-window', NEW_WINDOW_SVG, messages.openInNewWindow));
         }
@@ -219,12 +232,26 @@
         }
     }
 
+    function movePin(p, direction) {
+        if (!p.pinned || reorderPending) { return; }
+        const uris = L.movePin(app.projects, sort, p.uri, direction);
+        if (!uris) { return; }
+        reorderPending = true;
+        reorderFocusUri = grid.contains(document.activeElement) && state.focusUri === p.uri ? p.uri : undefined;
+        app.post('reorderPins', { uris });
+        render();
+    }
+
     // Mouse
     grid.addEventListener('click', e => {
         const p = projectOf(e.target);
         if (!p || e.detail > 1) { return; } // ignore the second click of a double-click
         if (e.target.closest('.card-pin')) {
             app.post('togglePin', { ctx: contextOf(p) });
+            return;
+        }
+        if (e.target.closest('.card-move-earlier, .card-move-later')) {
+            movePin(p, e.target.closest('.card-move-earlier') ? -1 : 1);
             return;
         }
         open(p, !!e.target.closest('.card-new-window') || app.isNewWindowClick(e));
@@ -247,7 +274,14 @@
     // Keys on a focused card
     grid.addEventListener('keydown', e => {
         const p = projectOf(e.target);
-        if (!p || e.altKey) { return; }
+        if (!p) { return; }
+        if (e.altKey && e.shiftKey && !e.ctrlKey && !e.metaKey &&
+            (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+            e.preventDefault();
+            movePin(p, e.key === 'ArrowLeft' ? -1 : 1);
+            return;
+        }
+        if (e.altKey) { return; }
         const index = visible.indexOf(p);
         const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
@@ -346,6 +380,15 @@
             filters = e.data.filters;
             showFilters();
             app.setProjects(e.data.projects, e.data.openKeys);
+            if (e.data.reorderComplete) {
+                reorderPending = false;
+                if (reorderFocusUri && grid.contains(document.activeElement)) {
+                    const index = L.arrange(app.projects, { query: state.query, sort, ...filters })
+                        .findIndex(project => project.uri === reorderFocusUri);
+                    if (index >= 0) { state.page = Math.floor(index / perPage); }
+                }
+                reorderFocusUri = undefined;
+            }
             render();
         }
     });

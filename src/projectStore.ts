@@ -13,6 +13,7 @@ export interface ProjectMeta {
     uri: string;
     kind: ProjectKind;
     pinned?: boolean;
+    pinOrder?: number;
     note?: string;
     color?: string;
 }
@@ -38,11 +39,27 @@ export class ProjectStore {
     async update(uri: string, kind: ProjectKind, change: Partial<Omit<ProjectMeta, 'uri' | 'kind'>>): Promise<void> {
         const all = { ...this.all() };
         const next: ProjectMeta = { ...all[uri], ...change, uri, kind };
+        if (!next.pinned) {
+            delete next.pinOrder;
+        }
         if (!next.pinned && !next.note && !next.color) {
             delete all[uri];
         } else {
             all[uri] = next;
         }
+        await this.state.update(META_KEY, all);
+    }
+
+    async reorderPins(uris: string[]): Promise<void> {
+        const all = { ...this.all() };
+        const pinned = Object.values(all).filter(meta => meta.pinned);
+        if (uris.length !== pinned.length || new Set(uris).size !== uris.length ||
+            uris.some(uri => !all[uri]?.pinned)) {
+            throw new Error('Pinned projects changed while reordering');
+        }
+        uris.forEach((uri, index) => {
+            all[uri] = { ...all[uri], pinOrder: index };
+        });
         await this.state.update(META_KEY, all);
     }
 

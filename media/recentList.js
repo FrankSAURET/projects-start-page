@@ -35,7 +35,20 @@
         const compare = COMPARERS[sort] || COMPARERS.recent;
         return projects
             .filter(p => !(hideMissing && p.missing) && !(pinnedOnly && !p.pinned) && matches(p, query))
-            .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || compare(a, b));
+            .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) ||
+                (a.pinned ? ((a.pinOrder ?? Infinity) - (b.pinOrder ?? Infinity)) || compare(a, b) : compare(a, b)));
+    }
+
+    /** Reorder against all pins, including those hidden by search, filters or paging. */
+    function movePin(projects, sort, uri, direction) {
+        const pins = arrange(projects, { sort }).filter(project => project.pinned);
+        const index = pins.findIndex(project => project.uri === uri);
+        const next = index + direction;
+        if (index < 0 || ![-1, 1].includes(direction) || next < 0 || next >= pins.length) {
+            return undefined;
+        }
+        [pins[index], pins[next]] = [pins[next], pins[index]];
+        return pins.map(project => project.uri);
     }
 
     function pageCount(total, perPage = DEFAULT_PER_PAGE) {
@@ -76,7 +89,7 @@
         return Math.floor((page * oldPerPage) / newPerPage);
     }
 
-    const api = { DEFAULT_PER_PAGE, matches, arrange, pageCount, clampPage, pageOf, parseGridSize, rowsThatFit, pageAfterResize };
+    const api = { DEFAULT_PER_PAGE, matches, arrange, movePin, pageCount, clampPage, pageOf, parseGridSize, rowsThatFit, pageAfterResize };
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = api;
     } else {
