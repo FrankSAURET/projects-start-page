@@ -257,7 +257,8 @@
         if (!uris || reorderPending) { return; }
         reorderPending = true;
         reorderFocusUri = grid.contains(document.activeElement) && state.focusUri === p.uri ? p.uri : undefined;
-        app.post('reorderPins', { uris, ctx: contextOf(p) }); // ctx: p may be a new pin
+        // ctx only for a new pin: on a card unpinned meanwhile, the order is refused, not pinned again
+        app.post('reorderPins', { uris, ctx: p.pinned ? undefined : contextOf(p) });
         render();
     }
 

@@ -63,7 +63,7 @@ Un dossier est considéré comme un projet s’il contient des fichiers ou un ma
 
 Faites un clic droit sur un projet pour accéder aux mêmes actions, ainsi qu’à **Afficher dans l’Explorateur de fichiers**, **Choisir une icône...** et **Retirer des éléments récents**. Un clic du milieu ou `Ctrl` + clic ouvre un projet dans une nouvelle fenêtre.
 
-La numérotation des cartes continue d’une page à l’autre ; les touches `1` à `9` ouvrent les cartes portant ces numéros, depuis n’importe quelle page. La position saisie est le rang parmi les épinglés affichés, toutes pages comprises ; les autres se décalent. Sur un projet non épinglé, elle l’épingle à cet endroit. Au-delà du nombre d’épinglés, le projet se place juste après le dernier. Après une réorganisation, l’ordre personnalisé des épinglés reste prioritaire sur le tri choisi. Les nouveaux épinglés apparaissent après ceux déjà réorganisés.
+La numérotation des cartes continue d’une page à l’autre ; les touches `1` à `9` ouvrent les cartes portant ces numéros, depuis n’importe quelle page. La position saisie est le rang parmi tous les épinglés, toutes pages comprises ; les autres se décalent. Sur un projet non épinglé, elle l’épingle à cet endroit. Au-delà du nombre d’épinglés, le projet se place juste après le dernier. Après une réorganisation, l’ordre personnalisé des épinglés reste prioritaire sur le tri choisi. Les nouveaux épinglés apparaissent après ceux déjà réorganisés.
 
 L’engrenage en haut à droite ouvre les paramètres et les liens de commentaires.
 

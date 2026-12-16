@@ -2,18 +2,23 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.13
+
+1. ✅ Déplacer une carte tout juste désépinglée ne la réépingle plus : l’ordre périmé est refusé (remarque de relecture de la PR 3).
+2. ✅ Branches des PR 2 et 3 à jour : épinglés toujours affichés (2 et 3), numérotation continue et ordre périmé (3).
+
 # v0.1.0.12
 
 1. ✅ Un épinglé ne sort plus de l’affichage : `recent.hideMissing` ne masque plus que les projets non épinglés (avant, un lecteur absent faisait disparaître la carte).
 2. ✅ `pinnedUris` et `movePinTo` n’ont plus à tenir compte d’épinglés masqués : paramètre `hideMissing` retiré.
 3. ℹ️ Ancienneté : déjà couverte, les épinglés sont enregistrés par l’extension et réinjectés quand VS Code les oublie (`buildProjectViews`).
-4. ℹ️ Fait sur `main` seulement, pas reporté sur les branches des PR.
+4. ℹ️ Reporté sur les branches des PR au lot 13.
 
 # v0.1.0.11
 
 1. ✅ Numérotation des cartes continue d’une page à l’autre, au lieu de repartir à 1.
 2. ✅ Touches `1` à `9` : ouvrent la carte portant ce numéro, depuis n’importe quelle page (avant : les neuf premières de la page affichée).
-3. ℹ️ Fait sur `main` seulement, pas reporté sur les branches des PR.
+3. ℹ️ Reporté sur la branche de la PR 3 au lot 13.
 
 # v0.1.0.10
 
