@@ -23,7 +23,7 @@
   "setting.recent.hideMissing": "Masquer les projets récents dont le dossier est introuvable, même épinglés. Réglable aussi dans la liste de tri au-dessus des projets récents.",
   "setting.recent.pinnedOnly": "N’afficher que les projets épinglés parmi les projets récents. Réglable aussi dans la liste de tri au-dessus des projets récents.",
   "setting.grid.columns": "Nombre de colonnes dans la grille des projets récents.",
-  "setting.grid.rows": "Nombre de lignes dans la grille des projets récents. `auto` adapte la grille à la hauteur du dossier de projets (voir `#projectsStartPage.layout.maxHeight#`) : le nombre de projets par page dépend donc de la taille de la fenêtre et de `#projectsStartPage.grid.columns#`. Les touches 1-9 ouvrent les neuf premières cartes d’une page.",
+  "setting.grid.rows": "Nombre de lignes dans la grille des projets récents. `auto` adapte la grille à la hauteur du dossier de projets (voir `#projectsStartPage.layout.maxHeight#`) : le nombre de projets par page dépend donc de la taille de la fenêtre et de `#projectsStartPage.grid.columns#`. Les touches 1-9 ouvrent les cartes numérotées de 1 à 9, depuis n’importe quelle page.",
   "setting.grid.rows.auto": "Autant de lignes que la hauteur du dossier de projets le permet ; les cartes s’étirent pour la remplir avant de passer à une nouvelle page",
   "setting.layout.widthError": "Taille en pixels ou en pourcentage, par ex. 1280px ou 90 %",
   "setting.layout.heightError": "Taille en pixels ou en pourcentage, par ex. 720px ou 80 %",

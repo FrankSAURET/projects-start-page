@@ -29,7 +29,7 @@
     let sort = app.data.sort;
     let filters = app.data.filters; // { hideMissing, pinnedOnly }, the projectsStartPage.recent.* settings
     let arranged = []; // all matches, in display order
-    let visible = [];  // the current page; keys 1-9 address its first nine
+    let visible = [];  // the current page
     let lastFocusIndex = 0;
     let reorderPending = false;
     let reorderFocusUri;
@@ -104,7 +104,8 @@
         el.title = (p.remote ? p.remote + '  ' : '') + p.location;
         el.setAttribute('data-vscode-context', menuContext(p));
 
-        const key = element('button', 'card-key', String(index + 1));
+        // Numbered across all pages, not from 1 on each page
+        const key = element('button', 'card-key', String(state.page * perPage + index + 1));
         key.title = positionLabel(p);
         key.setAttribute('aria-label', key.title);
         key.tabIndex = -1;
@@ -267,7 +268,7 @@
 
     /**
      * Turns a card's number into a field. It holds the rank among the pins, which differs from
-     * the number on the card during a search or on a later page. Empty when not pinned yet:
+     * the number on the card during a search. Empty when not pinned yet:
      * typing a position then pins the project there.
      */
     function editPosition(p) {
@@ -393,9 +394,10 @@
         }
         // e.code, not e.key: Shift+1 gives "!" (or another symbol on non-US layouts)
         const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
-        if (digit && visible[digit[1] - 1]) {
+        // The number on the card, whatever the current page
+        if (digit && arranged[digit[1] - 1]) {
             e.preventDefault();
-            open(visible[digit[1] - 1], e.shiftKey);
+            open(arranged[digit[1] - 1], e.shiftKey);
         }
     });
 

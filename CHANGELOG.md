@@ -17,7 +17,7 @@
 
 ### Modification
 
-- Toutes les cartes portent leur numéro dans la page ; les touches 1 à 9 ouvrent toujours les neuf premières.
+- Toutes les cartes sont numérotées, en continu d’une page à l’autre ; les touches 1 à 9 ouvrent les cartes portant ces numéros, depuis n’importe quelle page.
 - Colonne du dossier de projets réduite d’un tiers ; la place gagnée revient aux cartes.
 - La grille affiche sept lignes de projets par défaut. La valeur `auto` de `grid.rows` rétablit l’ancien comportement.
 - Dans une fenêtre distante (SSH, WSL, conteneur), l’extension s’exécute sur votre machine et non plus sur l’hôte distant.

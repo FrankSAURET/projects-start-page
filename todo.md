@@ -2,6 +2,12 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.11
+
+1. ✅ Numérotation des cartes continue d’une page à l’autre, au lieu de repartir à 1.
+2. ✅ Touches `1` à `9` : ouvrent la carte portant ce numéro, depuis n’importe quelle page (avant : les neuf premières de la page affichée).
+3. ℹ️ Fait sur `main` seulement, pas reporté sur les branches des PR.
+
 # v0.1.0.10
 
 1. ✅ Remarques de relecture des PR 1 et 2 traitées, reportées sur les trois branches.

@@ -3,7 +3,7 @@
 	"displayName": "Projects Start Page",
 	"description": "%extension.description%",
 	"version": "0.1.0",
-	"buildNumber": 10,
+	"buildNumber": 11,
 	"publisher": "jwlei",
 	"license": "MIT",
 	"icon": "images/icon.png",
