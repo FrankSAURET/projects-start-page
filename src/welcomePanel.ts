@@ -71,7 +71,8 @@ export class WelcomePanel {
                     if (!Array.isArray(message.uris) || !message.uris.every(uri => typeof uri === 'string')) {
                         throw new Error('Invalid pinned project order');
                     }
-                    await this._store.reorderPins(message.uris);
+                    await this._store.reorderPins(message.uris, ctx.projectUri && ctx.projectKind
+                        ? { uri: ctx.projectUri, kind: ctx.projectKind } : undefined);
                 } catch (error) {
                     void vscode.window.showErrorMessage(vscode.l10n.t('Could not reorder pinned projects: {0}', String(error)));
                 } finally {
@@ -168,6 +169,7 @@ export class WelcomePanel {
                 movePinEarlier: vscode.l10n.t('Move pinned project earlier'),
                 movePinLater: vscode.l10n.t('Move pinned project later'),
                 pinPosition: vscode.l10n.t('Change position among pinned projects (1 to {0})'),
+                pinAtPosition: vscode.l10n.t('Pin at a position (1 to {0})'),
                 open: vscode.l10n.t('Open'),
                 missing: vscode.l10n.t('Missing'),
                 workspace: vscode.l10n.t('Workspace'),

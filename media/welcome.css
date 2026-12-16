@@ -269,7 +269,7 @@ select {
     opacity: 0.6;
 }
 
-/* Pinned cards: the number is a button that turns into a field for the new position */
+/* The number is a button that turns into a field for the position among the pins */
 button.card-key {
     top: 2px;
     right: 4px;

@@ -60,7 +60,19 @@ test('a pin typed to a position shifts the others, and out-of-range means first 
     assert.equal(move('c', 999), 'abdec');
     assert.equal(move('c', 3), undefined);
     assert.equal(move('c', NaN), undefined);
-    assert.equal(move('loose', 1), undefined);
+    assert.equal(move('unknown', 1), undefined);
+    // Not pinned yet: joins the pins
+    assert.equal(list.movePinTo(some, 'recent', 'loose', 2).join(' '), 'a loose b c d e');
+    assert.equal(list.movePinTo(some, 'recent', 'loose', 20).join(' '), 'a b c d e loose');
+    assert.deepEqual(list.movePinTo([project('x', 0, { uri: 'x' })], 'recent', 'x', 3), ['x']);
+});
+
+test('a typed position counts only the pins on screen, and hidden ones are kept', () => {
+    const some = ['a', 'b', 'c', 'd'].map((name, i) => project(name, i, { uri: name, pinned: true, missing: name === 'b' }));
+    const move = (uri: string, position: number) => list.movePinTo(some, 'recent', uri, position, true)?.join('');
+    assert.equal(move('d', 2), 'abdc');
+    assert.equal(move('a', 3), 'bcda');
+    assert.equal(move('c', 2), undefined);
 });
 
 test('sorts by recency, by name with natural numbers, and by location', () => {

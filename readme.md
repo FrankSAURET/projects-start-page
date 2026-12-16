@@ -56,14 +56,14 @@ Un dossier est considéré comme un projet s’il contient des fichiers ou un ma
 | `Entrée` | Ouvrir le projet sélectionné (`Ctrl` + `Entrée` : nouvelle fenêtre) |
 | `P` | Épingler ou désépingler |
 | `Alt` + `Maj` + flèche gauche ou droite | Déplacer un projet épinglé avant ou après le suivant |
-| `N` | Saisir la nouvelle position d’un projet épinglé (`Entrée` : valider, `Échap` : annuler) |
+| `N` | Saisir la position du projet parmi les épinglés ; l’épingle s’il ne l’est pas (`Entrée` : valider, `Échap` : annuler) |
 | `T` | Modifier la note et la couleur |
 | `Suppr` | Retirer des projets récents un projet manquant |
 | `/` | Rechercher |
 
 Faites un clic droit sur un projet pour accéder aux mêmes actions, ainsi qu’à **Afficher dans l’Explorateur de fichiers**, **Choisir une icône...** et **Retirer des éléments récents**. Un clic du milieu ou `Ctrl` + clic ouvre un projet dans une nouvelle fenêtre.
 
-Chaque carte est numérotée sur sa page ; les raccourcis numériques ouvrent uniquement les neuf premières. La position saisie est le rang parmi tous les épinglés, pages et projets masqués compris ; les autres se décalent. Après une réorganisation, l’ordre personnalisé des épinglés reste prioritaire sur le tri choisi. Les nouveaux épinglés apparaissent après ceux déjà réorganisés.
+Chaque carte est numérotée sur sa page ; les raccourcis numériques ouvrent uniquement les neuf premières. La position saisie est le rang parmi les épinglés affichés, toutes pages comprises ; les autres se décalent. Sur un projet non épinglé, elle l’épingle à cet endroit. Au-delà du nombre d’épinglés, le projet se place juste après le dernier. Après une réorganisation, l’ordre personnalisé des épinglés reste prioritaire sur le tri choisi. Les nouveaux épinglés apparaissent après ceux déjà réorganisés.
 
 L’engrenage en haut à droite ouvre les paramètres et les liens de commentaires.
 

@@ -32,6 +32,15 @@ test('pin order persists, preserves metadata and is cleared on unpin', async () 
     assert.equal(restored.get('a')?.pinOrder, undefined);
 });
 
+test('a project given a position is pinned there and keeps its note', async () => {
+    const store = new ProjectStore(new Memory());
+    await store.update('a', 'folder', { pinned: true });
+    await store.update('b', 'workspace', { note: 'note' });
+    await store.reorderPins(['b', 'a'], { uri: 'b', kind: 'workspace' });
+    assert.deepEqual(store.get('b'), { uri: 'b', kind: 'workspace', note: 'note', pinned: true, pinOrder: 0 });
+    assert.equal(store.get('a')?.pinOrder, 1);
+});
+
 test('rejects stale or invalid pin orders without changing metadata', async () => {
     const store = new ProjectStore(new Memory());
     await store.update('a', 'folder', { pinned: true });

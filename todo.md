@@ -2,6 +2,11 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.9
+
+1. ✅ Numéro saisissable sur toutes les cartes : sur un projet non épinglé, la position l’épingle à cet endroit (avant, le clic ouvrait le projet).
+2. ✅ Le rang saisi ne compte plus les épinglés masqués par `recent.hideMissing` ; ils gardent leur place.
+
 # v0.1.0.8
 
 1. ✅ Position d’un épinglé saisie directement : clic sur le numéro de la carte ou touche `N`. Les autres se décalent (`movePinTo`) ; hors limites = premier ou dernier.

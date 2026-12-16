@@ -107,13 +107,11 @@
         el.title = (p.remote ? p.remote + '  ' : '') + p.location;
         el.setAttribute('data-vscode-context', menuContext(p));
 
-        const key = element(p.pinned ? 'button' : 'span', 'card-key', String(index + 1));
-        if (p.pinned) {
-            key.title = positionLabel();
-            key.setAttribute('aria-label', key.title);
-            key.tabIndex = -1; // N does the same from the keyboard
-            key.disabled = reorderPending;
-        }
+        const key = element('button', 'card-key', String(index + 1));
+        key.title = positionLabel(p);
+        key.setAttribute('aria-label', key.title);
+        key.tabIndex = -1; // N does the same from the keyboard
+        key.disabled = reorderPending;
         el.append(key);
         el.append(iconElement(p.icon));
 
@@ -249,28 +247,30 @@
         if (!uris || reorderPending) { return; }
         reorderPending = true;
         reorderFocusUri = grid.contains(document.activeElement) && state.focusUri === p.uri ? p.uri : undefined;
-        app.post('reorderPins', { uris });
+        app.post('reorderPins', { uris, ctx: contextOf(p) }); // ctx: p may be a new pin
         render();
     }
 
-    function positionLabel() {
-        return messages.pinPosition.replace('{0}', L.pinnedUris(app.projects, sort).length);
+    function positionLabel(p) {
+        const pins = L.pinnedUris(app.projects, sort, filters.hideMissing).length;
+        return p.pinned ? messages.pinPosition.replace('{0}', pins) : messages.pinAtPosition.replace('{0}', pins + 1);
     }
 
     /**
-     * Turns a pinned card's number into a field. It holds the rank among all pins, which differs
-     * from the number on the card when a search, a filter or a later page is showing.
+     * Turns a card's number into a field. It holds the rank among the pins, which differs from
+     * the number on the card during a search or on a later page. Empty when not pinned yet:
+     * typing a position then pins the project there.
      */
     function editPosition(p) {
         const cardEl = cardElements()[visible.indexOf(p)];
-        if (!p.pinned || reorderPending || positionEditor || !cardEl) { return; }
+        if (reorderPending || positionEditor || !cardEl) { return; }
         const key = cardEl.querySelector('.card-key');
         const input = element('input', 'card-position');
         input.type = 'text';
         input.inputMode = 'numeric';
         input.maxLength = 4;
-        input.value = String(L.pinnedUris(app.projects, sort).indexOf(p.uri) + 1);
-        input.title = positionLabel();
+        input.value = p.pinned ? String(L.pinnedUris(app.projects, sort, filters.hideMissing).indexOf(p.uri) + 1) : '';
+        input.title = positionLabel(p);
         input.setAttribute('aria-label', input.title);
 
         // The card and the page have their own clicks and keys (open, 1-9, arrows...)
@@ -282,7 +282,7 @@
             closePositionEditor();
             cardEl.focus();
             if (e.key === 'Enter' && /^\d+$/.test(text)) {
-                reorder(p, L.movePinTo(app.projects, sort, p.uri, Number(text)));
+                reorder(p, L.movePinTo(app.projects, sort, p.uri, Number(text), filters.hideMissing));
             }
         });
         input.addEventListener('blur', closePositionEditor);
@@ -313,7 +313,7 @@
             movePin(p, e.target.closest('.card-move-earlier') ? -1 : 1);
             return;
         }
-        if (e.target.closest('button.card-key')) {
+        if (e.target.closest('.card-key')) {
             editPosition(p);
             return;
         }

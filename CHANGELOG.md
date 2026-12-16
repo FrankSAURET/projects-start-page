@@ -13,7 +13,7 @@
 - Nouveau paramètre `iconBackground` : couleur sous les icônes des cartes. Blanc par défaut, pour que les icônes sombres restent visibles ; `auto` rétablit la couleur du thème.
 - Deux filtres dans la liste de tri des projets récents : « Masquer les introuvables » et « Épinglés seulement ». Ils correspondent aux nouveaux paramètres `recent.hideMissing` et `recent.pinnedOnly`, désactivés par défaut.
 - Bouton « maison » à gauche de la barre d’état : ouvre la page d’accueil à tout moment, même avec un projet ouvert. Le nouveau paramètre `statusBar.show` permet de le masquer.
-- Projets épinglés réorganisables, avec les flèches de chaque carte ou `Alt` + `Maj` + flèche gauche ou droite. Un clic sur le numéro de la carte (ou la touche `N`) permet de saisir directement la nouvelle position ; les autres projets se décalent. L’ordre choisi est conservé et passe avant le tri.
+- Projets épinglés réorganisables, avec les flèches de chaque carte ou `Alt` + `Maj` + flèche gauche ou droite. Un clic sur le numéro de la carte (ou la touche `N`) permet de saisir directement la nouvelle position ; les autres projets se décalent, et un projet non épinglé le devient. L’ordre choisi est conservé et passe avant le tri.
 
 ### Modification
 
