@@ -3,7 +3,7 @@
 	"displayName": "Projects Start Page",
 	"description": "%extension.description%",
 	"version": "0.1.0",
-	"buildNumber": 4,
+	"buildNumber": 5,
 	"publisher": "jwlei",
 	"license": "MIT",
 	"icon": "images/icon.png",
@@ -216,6 +216,18 @@
 						"middleClick"
 					],
 					"markdownDescription": "%setting.newWindowTriggers%"
+				},
+				"projectsStartPage.recent.hideMissing": {
+					"type": "boolean",
+					"default": false,
+					"scope": "application",
+					"markdownDescription": "%setting.recent.hideMissing%"
+				},
+				"projectsStartPage.recent.pinnedOnly": {
+					"type": "boolean",
+					"default": false,
+					"scope": "application",
+					"markdownDescription": "%setting.recent.pinnedOnly%"
 				},
 				"projectsStartPage.grid.columns": {
 					"type": "integer",

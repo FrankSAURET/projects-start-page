@@ -27,6 +27,7 @@
     const [prevButton, nextButton] = document.querySelectorAll('.pager-button');
 
     let sort = app.data.sort;
+    let filters = app.data.filters; // { hideMissing, pinnedOnly }, the projectsStartPage.recent.* settings
     let arranged = []; // all matches, in display order
     let visible = [];  // the current page; keys 1-9 address its first nine
     let lastFocusIndex = 0;
@@ -37,6 +38,14 @@
 
     search.value = state.query;
     sortSelect.value = sort;
+    const filterOptions = Array.from(sortSelect.querySelectorAll('option[data-filter]'));
+
+    /** A native list has no check boxes, so the ticks are part of the text. */
+    function showFilters() {
+        filterOptions.forEach(option => {
+            option.textContent = (filters[option.dataset.filter] ? '☑ ' : '☐ ') + option.dataset.label;
+        });
+    }
 
     /** The fields the extension needs to act on a project (see ProjectContext in commands.ts). */
     function contextOf(p) {
@@ -134,14 +143,16 @@
     function render() {
         const focusWasInGrid = grid.contains(document.activeElement);
 
-        arranged = L.arrange(app.projects, { query: state.query, sort });
+        arranged = L.arrange(app.projects, { query: state.query, sort, ...filters });
         state.page = L.clampPage(state.page, arranged.length, perPage);
         visible = L.pageOf(arranged, state.page, perPage);
         grid.replaceChildren(...visible.map(card));
 
-        const filtering = state.query.trim() !== '';
+        const searching = state.query.trim() !== '';
+        const filtering = searching || arranged.length < app.projects.length;
         empty.hidden = arranged.length > 0;
-        empty.textContent = app.projects.length === 0 ? messages.noRecentProjects : messages.noSearchResults;
+        empty.textContent = app.projects.length === 0 ? messages.noRecentProjects
+            : searching ? messages.noSearchResults : messages.allFiltered;
         count.textContent = filtering
             ? messages.filteredProjects.replace('{0}', arranged.length).replace('{1}', app.projects.length)
             : (arranged.length === 1 ? messages.projectSingular : messages.projectPlural).replace('{0}', arranged.length);
@@ -303,19 +314,37 @@
         }
     });
 
+    // The list holds the sort modes and two on/off filters; picking a filter keeps the sort selected
     sortSelect.addEventListener('change', () => {
-        sort = sortSelect.value;
+        const filter = sortSelect.selectedOptions[0].dataset.filter;
         state.page = 0;
-        app.post('setSort', { sort });
+        if (filter) {
+            sortSelect.value = sort;
+            filters = { ...filters, [filter]: !filters[filter] };
+            showFilters();
+            app.post('setFilter', { filter, on: filters[filter] });
+        } else {
+            sort = sortSelect.value;
+            app.post('setSort', { sort });
+        }
         render();
+    });
+    // Arrows on the closed list would pick each option on the way, switching filters: open it instead
+    sortSelect.addEventListener('keydown', e => {
+        if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) && !e.altKey && sortSelect.showPicker) {
+            e.preventDefault();
+            sortSelect.showPicker();
+        }
     });
 
     prevButton.addEventListener('click', () => { state.page--; render(); });
     nextButton.addEventListener('click', () => { state.page++; render(); });
 
-    // Fresh data after pin/note/remove, without reloading the page
+    // Fresh data after pin/note/remove or a filter change, without reloading the page
     window.addEventListener('message', e => {
         if (e.data && e.data.type === 'projects') {
+            filters = e.data.filters;
+            showFilters();
             app.setProjects(e.data.projects, e.data.openKeys);
             render();
         }
@@ -368,6 +397,7 @@
         grid.style.minHeight = `${Math.max(0, height)}px`;
     }
 
+    showFilters();
     render();
     // welcome.js sends this on load and on resize, after it has sized the explorer
     if (gridSize.auto) {

@@ -20,6 +20,8 @@
   "setting.newWindow.modifier": "Ctrl+click (Cmd+click on macOS)",
   "setting.newWindow.middle": "Middle mouse button click",
   "setting.newWindowTriggers": "Ways to open a project in a new window from the start page. Shift+1-9 and the right-click menu always work.",
+  "setting.recent.hideMissing": "Hide recent projects whose folder no longer exists, pinned ones included. Also in the sort list above the recent projects.",
+  "setting.recent.pinnedOnly": "Show only pinned projects in the recent projects. Also in the sort list above the recent projects.",
   "setting.grid.columns": "Columns in the recent projects grid.",
   "setting.grid.rows": "Rows in the recent projects grid. `auto` fills the height of the projects folder (see `#projectsStartPage.layout.maxHeight#`), so the number of projects per page follows the window size and `#projectsStartPage.grid.columns#`. Keys 1-9 open the first nine cards on a page.",
   "setting.grid.rows.auto": "As many rows as fit in the height of the projects folder; the cards stretch to fill it before a new page starts",

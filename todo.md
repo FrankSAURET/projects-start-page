@@ -2,6 +2,12 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.5
+
+1. ✅ Paramètres `recent.hideMissing` et `recent.pinnedOnly` (`false` par défaut, portée utilisateur), basculables depuis la liste de tri (groupe « Filtre », cases ☐/☑). Un introuvable épinglé est masqué aussi.
+2. ✅ Changer un filtre met à jour les cartes sans recharger la page.
+3. ✅ Liste de tri fermée : les flèches l’ouvrent, pour ne pas basculer un filtre au passage.
+
 # v0.1.0.4
 
 1. ✅ Paramètre `iconBackground` : fond des icônes des cartes, `#ffffff` par défaut, `auto` pour la couleur du thème. Le texte et le dossier par défaut passent en sombre ou en clair selon ce fond (`src/iconBackground.ts`).

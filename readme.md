@@ -18,7 +18,7 @@ La page d’accueil intégrée à VS Code ne présente que quelques dossiers ré
 - **Projets récents dans une grille.** Par défaut, trois colonnes de sept projets, étirées sur la hauteur du dossier de projets. Vous pouvez choisir un autre nombre de colonnes et de lignes, ou laisser le nombre de lignes s’adapter à la hauteur.
 - **Projets ouverts en surbrillance.** Tout projet ouvert dans une fenêtre de VS Code ressort dans la grille comme dans l’arborescence, et la page suit les fenêtres qui s’ouvrent et se ferment.
 - **Recherche** par nom, emplacement, note ou hôte distant, parmi tous les projets récents.
-- **Tri** par date d’ouverture, nom ou emplacement.
+- **Tri** par date d’ouverture, nom ou emplacement, et **filtres** dans la même liste : masquer les projets introuvables, n’afficher que les épinglés.
 - **Épinglage** des projets en haut de la liste, avec le bouton punaise de chaque carte. Les épingles restent même si VS Code retire un projet de sa liste récente.
 - **Notes et étiquettes de couleur** sur chaque projet, affichées sur sa carte et prises en compte par la recherche.
 - **Icônes personnalisées** : emoji, texte court ou image. Sinon, l’extension utilise les fichiers `icon.png`, `logo.svg`, `favicon.ico` et similaires trouvés dans le projet.
@@ -68,6 +68,8 @@ L’engrenage en haut à droite ouvre les paramètres et les liens de commentair
 | Paramètre | Valeur par défaut | Description |
 |---|---|---|
 | `projectsStartPage.projectsRoot` | `""` | Dossier affiché dans la colonne de gauche. Si vide, utilise `files.dialog.defaultPath`, puis votre dossier personnel. |
+| `projectsStartPage.recent.hideMissing` | `false` | Masquer les projets récents dont le dossier est introuvable, même épinglés. Réglable aussi dans la liste de tri. |
+| `projectsStartPage.recent.pinnedOnly` | `false` | N’afficher que les projets épinglés. Réglable aussi dans la liste de tri. |
 | `projectsStartPage.grid.columns` | `3` | Nombre de colonnes de la grille des projets récents. |
 | `projectsStartPage.grid.rows` | `"7"` | Nombre de lignes : `auto` adapte la grille à la hauteur du dossier de projets, ou choisissez une valeur de 1 à 12. |
 | `projectsStartPage.layout.maxWidth` | `"1280px"` | Largeur maximale de la page : en pixels (`1280px`) ou en pourcentage de la fenêtre (`90%`). Sans effet si les deux marges sont définies. |

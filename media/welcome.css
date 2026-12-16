@@ -185,6 +185,10 @@ select {
     min-width: 120px;
 }
 
+.recent-sort {
+    field-sizing: content; /* as wide as the chosen sort, not as the longest filter */
+}
+
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr)); /* --columns: projectsStartPage.grid.columns */

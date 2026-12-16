@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import { getRecentEntries } from './recentProjects';
 import { FolderNode, isInside, listSubfolders, scanProjectsRoot } from './projectTree';
 import { buildIconLookup, pathKey, ResolvedIcon, resolveIcon } from './projectIcons';
-import { getConfiguredIcons, getGridSize, getHeaderSettings, getIconColors, getLayoutSettings, getNewWindowTriggers, getProjectsRoot } from './settings';
+import { getConfiguredIcons, getGridSize, getHeaderSettings, getIconColors, getLayoutSettings, getNewWindowTriggers, getProjectsRoot, getRecentFilters, RecentFilters, updateRecentFilter } from './settings';
 import { ProjectActions, ProjectContext } from './commands';
 import { ProjectStore, SortMode } from './projectStore';
 import { OpenWindows, uriKey } from './openWindows';
@@ -60,7 +60,7 @@ export class WelcomePanel {
         this._panel.webview.onDidReceiveMessage(message => this._onMessage(message), null, this._disposables);
     }
 
-    private async _onMessage(message: { command: string; ctx?: ProjectContext; newWindow?: boolean; sort?: SortMode; path?: string }) {
+    private async _onMessage(message: { command: string; ctx?: ProjectContext; newWindow?: boolean; sort?: SortMode; filter?: keyof RecentFilters; on?: boolean; path?: string }) {
         const ctx = message.ctx ?? {};
         switch (message.command) {
             case 'listFolder': return message.path && this._sendSubfolders(message.path);
@@ -69,6 +69,7 @@ export class WelcomePanel {
             case 'editNote': return this._actions.editNoteAndColor(ctx);
             case 'remove': return this._actions.remove(ctx);
             case 'setSort': return message.sort && this._actions.setSort(message.sort);
+            case 'setFilter': return message.filter && updateRecentFilter(message.filter, message.on === true);
             case 'newProject': return this._actions.createNewProject();
             case 'newFile': return vscode.commands.executeCommand('workbench.action.files.newUntitledFile');
             case 'openFolder': return vscode.commands.executeCommand('workbench.action.files.openFolder');
@@ -95,7 +96,7 @@ export class WelcomePanel {
     public async sendProjects() {
         const openKeys = this._openWindows.openKeys();
         const projects = await this._buildProjects(openKeys);
-        await this._panel.webview.postMessage({ type: 'projects', projects, openKeys: [...openKeys] });
+        await this._panel.webview.postMessage({ type: 'projects', projects, openKeys: [...openKeys], filters: getRecentFilters() });
     }
 
     /** Children of an expanded project or subfolder, rendered with the same markup as the tree. */
@@ -143,6 +144,7 @@ export class WelcomePanel {
             projects,
             openKeys: [...openKeys],
             sort: this._store.getSort(),
+            filters: getRecentFilters(),
             triggers: getNewWindowTriggers(),
             gridSize: getGridSize(),
             layout: getLayoutSettings(),
@@ -156,6 +158,7 @@ export class WelcomePanel {
                 openInNewWindow: vscode.l10n.t('Open in new window'),
                 noRecentProjects: vscode.l10n.t('No recent projects found'),
                 noSearchResults: vscode.l10n.t('No recent projects match your search'),
+                allFiltered: vscode.l10n.t('All recent projects are hidden by the filters in the list above'),
                 projectSingular: vscode.l10n.t('{0} project'),
                 projectPlural: vscode.l10n.t('{0} projects'),
                 filteredProjects: vscode.l10n.t('{0} of {1} projects')
@@ -199,11 +202,17 @@ export class WelcomePanel {
                     <h2>${escapeHtml(vscode.l10n.t('Recent Projects'))}</h2>
                     <div class="recent-tools">
                         <input class="recent-search" type="text" placeholder="${escapeHtml(vscode.l10n.t('Search name, location or note  ( / )'))}" spellcheck="false" aria-label="${escapeHtml(vscode.l10n.t('Search recent projects'))}">
-                        <select class="recent-sort" aria-label="${escapeHtml(vscode.l10n.t('Sort recent projects'))}">
-                            <option value="recent">${escapeHtml(vscode.l10n.t('Recently opened'))}</option>
-                            <option value="name-asc">${escapeHtml(vscode.l10n.t('Name A-Z'))}</option>
-                            <option value="name-desc">${escapeHtml(vscode.l10n.t('Name Z-A'))}</option>
-                            <option value="location">${escapeHtml(vscode.l10n.t('Location'))}</option>
+                        <select class="recent-sort" aria-label="${escapeHtml(vscode.l10n.t('Sort and filter recent projects'))}">
+                            <optgroup label="${escapeHtml(vscode.l10n.t('Sort'))}">
+                                <option value="recent">${escapeHtml(vscode.l10n.t('Recently opened'))}</option>
+                                <option value="name-asc">${escapeHtml(vscode.l10n.t('Name A-Z'))}</option>
+                                <option value="name-desc">${escapeHtml(vscode.l10n.t('Name Z-A'))}</option>
+                                <option value="location">${escapeHtml(vscode.l10n.t('Location'))}</option>
+                            </optgroup>
+                            <optgroup label="${escapeHtml(vscode.l10n.t('Filter'))}">
+                                <option data-filter="hideMissing" data-label="${escapeHtml(vscode.l10n.t('Hide missing'))}"></option>
+                                <option data-filter="pinnedOnly" data-label="${escapeHtml(vscode.l10n.t('Pinned only'))}"></option>
+                            </optgroup>
                         </select>
                     </div>
                 </div>
