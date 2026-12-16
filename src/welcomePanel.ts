@@ -47,10 +47,14 @@ export class WelcomePanel {
 
         // A hidden webview is torn down anyway, so re-render with fresh data when it comes back.
         // The page restores search, page, focus, expanded groups and scroll from its saved state.
+        // The event also fires on plain focus changes, which need no reload.
+        let wasVisible = this._panel.visible;
         this._panel.onDidChangeViewState(e => {
-            if (e.webviewPanel.visible) {
+            const visible = e.webviewPanel.visible;
+            if (visible && !wasVisible) {
                 this.refresh();
             }
+            wasVisible = visible;
         }, null, this._disposables);
 
         this._panel.webview.onDidReceiveMessage(message => this._onMessage(message), null, this._disposables);
