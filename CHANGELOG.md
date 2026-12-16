@@ -12,6 +12,7 @@
 - Nouvelle valeur `fill` (par défaut) de `layout.recentAlign` : les cartes s’étirent sur la hauteur du dossier de projets.
 - Nouveau paramètre `iconBackground` : couleur sous les icônes des cartes. Blanc par défaut, pour que les icônes sombres restent visibles ; `auto` rétablit la couleur du thème.
 - Deux filtres dans la liste de tri des projets récents : « Masquer les introuvables » et « Épinglés seulement ». Ils correspondent aux nouveaux paramètres `recent.hideMissing` et `recent.pinnedOnly`, désactivés par défaut.
+- Bouton « maison » à gauche de la barre d’état : ouvre la page d’accueil à tout moment, même avec un projet ouvert. Le nouveau paramètre `statusBar.show` permet de le masquer.
 
 ### Modification
 

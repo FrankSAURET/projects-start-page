@@ -3,7 +3,7 @@
 	"displayName": "Projects Start Page",
 	"description": "%extension.description%",
 	"version": "0.1.0",
-	"buildNumber": 5,
+	"buildNumber": 6,
 	"publisher": "jwlei",
 	"license": "MIT",
 	"icon": "images/icon.png",
@@ -303,6 +303,11 @@
 						"%setting.layout.align.bottom%"
 					],
 					"markdownDescription": "%setting.layout.recentAlign%"
+				},
+				"projectsStartPage.statusBar.show": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "%setting.statusBar.show%"
 				},
 				"projectsStartPage.header.show": {
 					"type": "boolean",

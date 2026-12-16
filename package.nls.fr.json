@@ -37,6 +37,7 @@
   "setting.layout.align.center": "Centrer à côté du dossier de projets",
   "setting.layout.align.bottom": "Aligner en bas du dossier de projets",
   "setting.layout.recentAlign": "Position de la colonne des projets récents, plus courte, à côté du dossier de projets. Sans effet si `#projectsStartPage.grid.rows#` vaut `auto`, car les deux colonnes ont alors la même hauteur.",
+  "setting.statusBar.show": "Afficher à gauche de la barre d’état un bouton « maison » qui ouvre la page d’accueil.",
   "setting.header.show": "Afficher le titre et le sous-titre en haut de la page d’accueil.",
   "setting.header.titleDefault": "Bienvenue dans VS Code",
   "setting.header.title": "Texte du titre. Laissez vide pour masquer uniquement le titre.",

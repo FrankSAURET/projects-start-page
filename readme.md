@@ -32,7 +32,7 @@ Les épingles, notes, couleurs et le mode de tri sont synchronisés entre vos ma
 
 1. Installez Projects Start Page.
 2. Définissez `projectsStartPage.projectsRoot` sur le dossier contenant vos projets (par exemple `C:\Projects` ou `~/code`). Si le paramètre est vide, l’extension utilise `files.dialog.defaultPath` de VS Code, puis votre dossier personnel.
-3. Ouvrez une nouvelle fenêtre. La page d’accueil apparaît à chaque démarrage de VS Code sans dossier. Vous pouvez aussi exécuter **Projects Start Page : Afficher la page d’accueil** depuis la palette de commandes.
+3. Ouvrez une nouvelle fenêtre. La page d’accueil apparaît à chaque démarrage de VS Code sans dossier. À tout moment, le bouton « maison » à gauche de la barre d’état l’ouvre aussi, de même que la commande **Projects Start Page : Afficher la page d’accueil** de la palette.
 
 Au premier lancement, l’extension définit `workbench.startupEditor` sur `none` afin que la page d’accueil de VS Code ne s’ouvre pas en même temps.
 
@@ -77,6 +77,7 @@ L’engrenage en haut à droite ouvre les paramètres et les liens de commentair
 | `projectsStartPage.layout.marginRight` | `"auto"` | Marge droite, mêmes valeurs. |
 | `projectsStartPage.layout.maxHeight` | `"720px"` | Hauteur maximale du dossier de projets : en pixels ou en pourcentage de la fenêtre (`80%`). En dessous de cette limite, il occupe l’espace libre de la fenêtre. |
 | `projectsStartPage.layout.recentAlign` | `"fill"` | `fill` étire les cartes sur la hauteur du dossier de projets ; `top`, `center` et `bottom` gardent leur hauteur naturelle et placent la colonne. |
+| `projectsStartPage.statusBar.show` | `true` | Afficher le bouton « maison » à gauche de la barre d’état. |
 | `projectsStartPage.header.show` | `true` | Afficher le titre et le sous-titre. |
 | `projectsStartPage.header.title` | `"Bienvenue dans VS Code"` | Texte du titre. Vide, il est masqué. |
 | `projectsStartPage.header.subtitle` | `"Reprenez un projet récent ou trouvez-en un dans ${projectsRoot}"` | Texte du sous-titre. `${projectsRoot}` est remplacé par le chemin du dossier de projets. Vide, il est masqué. |

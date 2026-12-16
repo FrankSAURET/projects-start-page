@@ -2,6 +2,12 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.6
+
+1. ✅ Bouton « maison » tout à gauche de la barre d’état (`src/statusBarButton.ts`), masquable par `statusBar.show` (`true` par défaut).
+2. ℹ️ Seul l’indicateur distant de VS Code reste avant lui : sa priorité est infinie, hors de portée d’une extension.
+3. ℹ️ Menu Aide impossible : VS Code ne l’ouvre pas aux extensions (vérifié dans la 1.151.0).
+
 # v0.1.0.5
 
 1. ✅ Paramètres `recent.hideMissing` et `recent.pinnedOnly` (`false` par défaut, portée utilisateur), basculables depuis la liste de tri (groupe « Filtre », cases ☐/☑). Un introuvable épinglé est masqué aussi.
