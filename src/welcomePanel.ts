@@ -26,7 +26,7 @@ export class WelcomePanel {
         }
         const panel = vscode.window.createWebviewPanel(
             WelcomePanel.viewType,
-            'Start Page',
+            vscode.l10n.t('Start Page'),
             column || vscode.ViewColumn.One,
             { enableScripts: true, localResourceRoots: [vscode.Uri.joinPath(extensionUri, 'media')] }
         );
@@ -150,8 +150,11 @@ export class WelcomePanel {
         })
             .replace(/</g, '\\u003c');
 
+        // Without a translation for VS Code's language the texts are the English defaults
+        const language = vscode.l10n.bundle ? vscode.env.language : 'en';
+
         return `<!DOCTYPE html>
-<html lang="${escapeHtml(vscode.env.language || 'en')}">
+<html lang="${escapeHtml(language)}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
