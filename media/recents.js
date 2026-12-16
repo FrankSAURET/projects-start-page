@@ -1,4 +1,4 @@
-// Recent projects: a configurable grid (3 columns, rows fitted to the height by default) with search, sort, paging, pins, notes and keyboard control.
+// Recent projects: a configurable grid (3 columns of 5 by default) with search, sort, paging, pins, notes and keyboard control.
 (function () {
     'use strict';
 
@@ -85,6 +85,7 @@
         const el = element('div', 'project-card');
         el.classList.toggle('is-missing', p.missing);
         el.classList.toggle('is-pinned', p.pinned);
+        el.classList.toggle('is-open', p.isOpen);
         if (p.color) { el.classList.add('color-' + p.color); }
         el.setAttribute('role', 'listitem');
         el.tabIndex = -1;
@@ -97,13 +98,8 @@
 
         const info = element('div', 'project-info');
         const nameRow = element('div', 'project-name-row');
-        if (p.pinned) {
-            const pin = element('span', 'pin-mark');
-            pin.innerHTML = PIN_SVG;
-            pin.title = messages.pinned;
-            nameRow.append(pin);
-        }
         nameRow.append(element('span', 'project-name', p.name));
+        if (p.isOpen) { nameRow.append(element('span', 'badge badge-open', messages.open)); }
         info.append(nameRow);
         info.append(element('div', 'project-path', p.location));
         if (p.note) { info.append(element('div', 'project-note', p.note)); }
@@ -115,14 +111,24 @@
         if (badges.childElementCount) { info.append(badges); }
         el.append(info);
 
+        const buttons = element('div', 'card-buttons');
         if (app.showNewWindowButton && !p.missing) {
-            const button = element('button', 'card-new-window');
-            button.innerHTML = NEW_WINDOW_SVG;
-            button.title = messages.openInNewWindow;
-            button.tabIndex = -1;
-            el.append(button);
+            buttons.append(cardButton('card-new-window', NEW_WINDOW_SVG, messages.openInNewWindow));
         }
+        const pin = cardButton('card-pin', PIN_SVG, p.pinned ? messages.unpin : messages.pin);
+        pin.setAttribute('aria-pressed', String(p.pinned));
+        buttons.append(pin);
+        el.append(buttons);
         return el;
+    }
+
+    function cardButton(className, svg, label) {
+        const button = element('button', 'card-button ' + className);
+        button.innerHTML = svg; // constant markup, no user data
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        button.tabIndex = -1; // the card holds the focus; P and the menu do the same from the keyboard
+        return button;
     }
 
     function render() {
@@ -206,6 +212,10 @@
     grid.addEventListener('click', e => {
         const p = projectOf(e.target);
         if (!p || e.detail > 1) { return; } // ignore the second click of a double-click
+        if (e.target.closest('.card-pin')) {
+            app.post('togglePin', { ctx: contextOf(p) });
+            return;
+        }
         open(p, !!e.target.closest('.card-new-window') || app.isNewWindowClick(e));
     });
     grid.addEventListener('auxclick', e => {
@@ -306,7 +316,7 @@
     // Fresh data after pin/note/remove, without reloading the page
     window.addEventListener('message', e => {
         if (e.data && e.data.type === 'projects') {
-            app.setProjects(e.data.projects);
+            app.setProjects(e.data.projects, e.data.openKeys);
             render();
         }
     });
@@ -342,9 +352,27 @@
         }
     }
 
+    /**
+     * A fixed number of rows with layout.recentAlign "fill": the cards stretch to the explorer's
+     * height. Only a minimum, so on a low window the rows keep a readable height and the page scrolls.
+     */
+    function fillRows() {
+        const stacked = recentSection.offsetTop !== foldersSection.offsetTop;
+        grid.classList.toggle('filled', !stacked);
+        grid.style.removeProperty('min-height');
+        if (stacked) { return; }
+        grid.style.setProperty('--rows', String(gridSize.rows));
+        grid.style.height = '0px'; // collapsed while measuring, as in fitRows
+        const height = foldersSection.getBoundingClientRect().height - recentSection.getBoundingClientRect().height;
+        grid.style.removeProperty('height');
+        grid.style.minHeight = `${Math.max(0, height)}px`;
+    }
+
     render();
+    // welcome.js sends this on load and on resize, after it has sized the explorer
     if (gridSize.auto) {
-        // welcome.js sends this on load and on resize, after it has sized the explorer
         document.addEventListener('startpage:layout', fitRows);
+    } else if (app.fillHeight) {
+        document.addEventListener('startpage:layout', fillRows);
     }
 })();

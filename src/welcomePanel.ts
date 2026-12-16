@@ -6,6 +6,7 @@ import { buildIconLookup, pathKey, ResolvedIcon, resolveIcon } from './projectIc
 import { getConfiguredIcons, getGridSize, getHeaderSettings, getLayoutSettings, getNewWindowTriggers, getProjectsRoot } from './settings';
 import { ProjectActions, ProjectContext } from './commands';
 import { ProjectStore, SortMode } from './projectStore';
+import { OpenWindows, uriKey } from './openWindows';
 import { buildProjectViews, ProjectView } from './projectViews';
 import { showSettingsMenu } from './settingsMenu';
 
@@ -18,7 +19,7 @@ export class WelcomePanel {
 
     private readonly _disposables: vscode.Disposable[] = [];
 
-    public static createOrShow(extensionUri: vscode.Uri, store: ProjectStore, actions: ProjectActions) {
+    public static createOrShow(extensionUri: vscode.Uri, store: ProjectStore, actions: ProjectActions, openWindows: OpenWindows) {
         const column = vscode.window.activeTextEditor?.viewColumn;
         if (WelcomePanel.currentPanel) {
             WelcomePanel.currentPanel._panel.reveal(column);
@@ -30,14 +31,15 @@ export class WelcomePanel {
             column || vscode.ViewColumn.One,
             { enableScripts: true, localResourceRoots: [vscode.Uri.joinPath(extensionUri, 'media')] }
         );
-        WelcomePanel.currentPanel = new WelcomePanel(panel, extensionUri, store, actions);
+        WelcomePanel.currentPanel = new WelcomePanel(panel, extensionUri, store, actions, openWindows);
     }
 
     private constructor(
         private readonly _panel: vscode.WebviewPanel,
         private readonly _extensionUri: vscode.Uri,
         private readonly _store: ProjectStore,
-        private readonly _actions: ProjectActions
+        private readonly _actions: ProjectActions,
+        private readonly _openWindows: OpenWindows
     ) {
         this.refresh();
 
@@ -81,12 +83,15 @@ export class WelcomePanel {
 
     /** Full re-render: recent projects and the folder tree. */
     public async refresh() {
-        this._panel.webview.html = this._getHtml(await this._buildProjects());
+        const openKeys = this._openWindows.openKeys();
+        this._panel.webview.html = this._getHtml(await this._buildProjects(openKeys), openKeys);
     }
 
     /** Recent projects only, without reloading the page, so focus and search stay put. */
     public async sendProjects() {
-        await this._panel.webview.postMessage({ type: 'projects', projects: await this._buildProjects() });
+        const openKeys = this._openWindows.openKeys();
+        const projects = await this._buildProjects(openKeys);
+        await this._panel.webview.postMessage({ type: 'projects', projects, openKeys: [...openKeys] });
     }
 
     /** Children of an expanded project or subfolder, rendered with the same markup as the tree. */
@@ -98,12 +103,12 @@ export class WelcomePanel {
         await this._panel.webview.postMessage({ type: 'folder', path: folderPath, html });
     }
 
-    private async _buildProjects(): Promise<ProjectView[]> {
+    private async _buildProjects(openKeys: Set<string>): Promise<ProjectView[]> {
         const icons = buildIconLookup(getConfiguredIcons());
-        return buildProjectViews(await getRecentEntries(), this._store.all(), icons);
+        return buildProjectViews(await getRecentEntries(), this._store.all(), icons, openKeys);
     }
 
-    private _getHtml(projects: ProjectView[]): string {
+    private _getHtml(projects: ProjectView[], openKeys: Set<string>): string {
         const webview = this._panel.webview;
         const media = (file: string) => webview.asWebviewUri(vscode.Uri.joinPath(this._extensionUri, 'media', file));
         const nonce = getNonce();
@@ -132,12 +137,15 @@ export class WelcomePanel {
         // project name like "</script>" from ending the tag early.
         const data = JSON.stringify({
             projects,
+            openKeys: [...openKeys],
             sort: this._store.getSort(),
             triggers: getNewWindowTriggers(),
             gridSize: getGridSize(),
             layout: getLayoutSettings(),
             messages: {
-                pinned: vscode.l10n.t('Pinned'),
+                pin: vscode.l10n.t('Pin to top'),
+                unpin: vscode.l10n.t('Unpin'),
+                open: vscode.l10n.t('Open'),
                 missing: vscode.l10n.t('Missing'),
                 workspace: vscode.l10n.t('Workspace'),
                 openInNewWindow: vscode.l10n.t('Open in new window'),
@@ -220,12 +228,13 @@ export class WelcomePanel {
  */
 function treeRenderer(icons: Map<string, string>): (nodes: FolderNode[]) => string {
     const render = (nodes: FolderNode[]): string => nodes.map(node => {
+        const uri = vscode.Uri.file(node.path).toString();
         const isGroup = node.kind === 'group';
         const expandable = isGroup || node.hasSubfolders;
         const fallbackIcon = node.kind === 'project' ? PROJECT_SVG_16 : GROUP_SVG_16;
         return `
             <li class="tree-item" role="treeitem" data-kind="${node.kind}" data-name="${escapeHtml(node.name)}"
-                data-path="${escapeHtml(node.path)}" data-uri="${escapeHtml(vscode.Uri.file(node.path).toString())}"
+                data-path="${escapeHtml(node.path)}" data-uri="${escapeHtml(uri)}" data-key="${escapeHtml(uriKey(uri))}"
                 data-custom-icon="${icons.has(pathKey(node.path))}"${expandable ? ' aria-expanded="false"' : ''}${expandable && !isGroup ? ' data-lazy="true"' : ''}>
                 <div class="tree-row" tabindex="-1" title="${escapeHtml(node.path)}">
                     <span class="chevron">${expandable ? CHEVRON_SVG : ''}</span>

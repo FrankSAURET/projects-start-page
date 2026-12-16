@@ -15,10 +15,11 @@ La page d’accueil intégrée à VS Code ne présente que quelques dossiers ré
 ## Fonctionnalités
 
 - **Votre dossier de projets sous forme d’arborescence.** Ouvrez tout ce qu’il contient, même les projets que vous n’avez pas ouverts récemment. Les groupes (dossiers ne contenant que d’autres dossiers) se déplient ; un clic ouvre un projet.
-- **Projets récents dans une grille.** Par défaut, les lignes remplissent la hauteur du dossier de projets avant de commencer une nouvelle page. Vous pouvez aussi définir un nombre fixe de colonnes et de lignes.
+- **Projets récents dans une grille.** Par défaut, trois colonnes de cinq projets, étirées sur la hauteur du dossier de projets. Vous pouvez choisir un autre nombre de colonnes et de lignes, ou laisser le nombre de lignes s’adapter à la hauteur.
+- **Projets ouverts en surbrillance.** Tout projet ouvert dans une fenêtre de VS Code ressort dans la grille comme dans l’arborescence, et la page suit les fenêtres qui s’ouvrent et se ferment.
 - **Recherche** par nom, emplacement, note ou hôte distant, parmi tous les projets récents.
 - **Tri** par date d’ouverture, nom ou emplacement.
-- **Épinglage** des projets en haut de la liste. Les épingles restent même si VS Code retire un projet de sa liste récente.
+- **Épinglage** des projets en haut de la liste, avec le bouton punaise de chaque carte. Les épingles restent même si VS Code retire un projet de sa liste récente.
 - **Notes et étiquettes de couleur** sur chaque projet, affichées sur sa carte et prises en compte par la recherche.
 - **Icônes personnalisées** : emoji, texte court ou image. Sinon, l’extension utilise les fichiers `icon.png`, `logo.svg`, `favicon.ico` et similaires trouvés dans le projet.
 - **Projets distants et multi-racines** (SSH, WSL, conteneurs de développement, Codespaces, fichiers `.code-workspace`) rouverts exactement comme ils étaient.
@@ -68,10 +69,10 @@ L’engrenage en haut à droite ouvre les paramètres et les liens de commentair
 |---|---|---|
 | `projectsStartPage.projectsRoot` | `""` | Dossier affiché dans la colonne de gauche. Si vide, utilise `files.dialog.defaultPath`, puis votre dossier personnel. |
 | `projectsStartPage.grid.columns` | `3` | Nombre de colonnes de la grille des projets récents. |
-| `projectsStartPage.grid.rows` | `"auto"` | Nombre de lignes : `auto` adapte la grille à la hauteur du dossier de projets, ou choisissez une valeur de 1 à 12. |
-| `projectsStartPage.layout.maxWidth` | `"1280px"` | Largeur maximale de la page : en pixels (`1280px`) ou en pourcentage de la fenêtre (`90%`). |
+| `projectsStartPage.grid.rows` | `"5"` | Nombre de lignes : `auto` adapte la grille à la hauteur du dossier de projets, ou choisissez une valeur de 1 à 12. |
+| `projectsStartPage.layout.maxWidth` | `"1732px"` | Largeur maximale de la page : en pixels (`1280px`) ou en pourcentage de la fenêtre (`90%`). |
 | `projectsStartPage.layout.maxHeight` | `"720px"` | Hauteur maximale du dossier de projets : en pixels ou en pourcentage de la fenêtre (`80%`). En dessous de cette limite, il occupe l’espace libre de la fenêtre. |
-| `projectsStartPage.layout.recentAlign` | `"center"` | Position de la colonne des projets récents, plus courte : `top`, `center` ou `bottom`. |
+| `projectsStartPage.layout.recentAlign` | `"fill"` | `fill` étire les cartes sur la hauteur du dossier de projets ; `top`, `center` et `bottom` gardent leur hauteur naturelle et placent la colonne. |
 | `projectsStartPage.header.show` | `true` | Afficher le titre et le sous-titre. |
 | `projectsStartPage.header.title` | `"Bienvenue dans VS Code"` | Texte du titre. Vide, il est masqué. |
 | `projectsStartPage.header.subtitle` | `"Reprenez un projet récent ou trouvez-en un dans ${projectsRoot}"` | Texte du sous-titre. `${projectsRoot}` est remplacé par le chemin du dossier de projets. Vide, il est masqué. |

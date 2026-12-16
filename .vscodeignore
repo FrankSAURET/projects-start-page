@@ -7,5 +7,6 @@ out/test/**
 tsconfig.json
 node_modules/**
 .gitignore
+todo.md
 images/**
 !images/icon.png

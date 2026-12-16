@@ -1,0 +1,12 @@
+# À faire
+
+1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
+
+# v0.1.0.1
+
+1. ✅ Colonne « Projets » : 333 px au lieu de 499 (2/3), bornée à 26,67 % de la page.
+2. ✅ Largeur maximale 1732 px : marges de 70 px sur un éditeur plein écran en 1920, toujours calculées selon la fenêtre.
+3. ✅ 5 lignes de projets par défaut, étirées sur la hauteur de l’arborescence (`layout.recentAlign` = `fill`).
+4. ✅ Bouton punaise sur chaque carte.
+5. ✅ Projets ouverts en surbrillance, grille et arborescence (`src/openWindows.ts` : un fichier par fenêtre dans le stockage global, surveillé).
+6. ℹ️ `extensionKind` passe à `ui` d’abord : sans cela, les fenêtres distantes ne signalent pas leur projet.
