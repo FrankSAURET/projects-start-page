@@ -43,7 +43,7 @@ export async function updateConfiguredIcon(folderPath: string, icon: string | un
 export function getGridSize(): string {
     const config = vscode.workspace.getConfiguration(SECTION);
     const columns = config.get<number>('grid.columns', 3);
-    const rows = String(config.get<string | number>('grid.rows', 'auto'));
+    const rows = String(config.get<string | number>('grid.rows', '5'));
     return `${columns}x${rows}`;
 }
 
@@ -64,7 +64,8 @@ export function getHeaderSettings(projectsRoot: string): HeaderSettings {
     };
 }
 
-export type RecentAlign = 'top' | 'center' | 'bottom';
+export type RecentAlign = 'fill' | 'top' | 'center' | 'bottom';
+const RECENT_ALIGNS: RecentAlign[] = ['fill', 'top', 'center', 'bottom'];
 
 export interface LayoutSettings {
     maxWidth: LayoutLength;
@@ -75,10 +76,10 @@ export interface LayoutSettings {
 /** Page width and explorer height limits (px or % of the window), and the recent column's alignment. */
 export function getLayoutSettings(): LayoutSettings {
     const config = vscode.workspace.getConfiguration(SECTION);
-    const align = config.get<string>('layout.recentAlign', 'center');
+    const align = config.get<RecentAlign>('layout.recentAlign', 'fill');
     return {
-        maxWidth: parseLength(config.get('layout.maxWidth'), { amount: 1280, unit: 'px' }, 800, 6000),
+        maxWidth: parseLength(config.get('layout.maxWidth'), { amount: 1732, unit: 'px' }, 800, 6000),
         maxHeight: parseLength(config.get('layout.maxHeight'), { amount: 720, unit: 'px' }, 240, 4000),
-        recentAlign: align === 'top' || align === 'bottom' ? align : 'center'
+        recentAlign: RECENT_ALIGNS.includes(align) ? align : 'fill'
     };
 }

@@ -15,10 +15,10 @@
     const triggers = new Set(data.triggers);
 
     // Layout as CSS variables (CSSOM: the CSP blocks inline style attributes)
-    const layout = data.layout || { maxWidth: { amount: 1280, unit: 'px' }, maxHeight: { amount: 720, unit: 'px' }, recentAlign: 'center' };
+    const layout = data.layout || { maxWidth: { amount: 1732, unit: 'px' }, maxHeight: { amount: 720, unit: 'px' }, recentAlign: 'fill' };
     const rootStyle = document.documentElement.style;
     rootStyle.setProperty('--max-width', layout.maxWidth.unit === '%' ? layout.maxWidth.amount + 'vw' : layout.maxWidth.amount + 'px');
-    rootStyle.setProperty('--recent-align', { top: 'start', center: 'center', bottom: 'end' }[layout.recentAlign] || 'center');
+    rootStyle.setProperty('--recent-align', { fill: 'start', top: 'start', center: 'center', bottom: 'end' }[layout.recentAlign] || 'start');
 
     const MIN_EXPLORER_HEIGHT = 240;
     const toPixels = (length, windowSize) => length.unit === '%' ? windowSize * length.amount / 100 : length.amount;
@@ -57,6 +57,8 @@
         data,
         state,
         projects: data.projects,
+        openKeys: new Set(data.openKeys),
+        fillHeight: layout.recentAlign === 'fill',
         save: () => vscode.setState(state),
         post: (command, extra) => vscode.postMessage(Object.assign({ command }, extra)),
         showNewWindowButton: triggers.has('button'),
@@ -67,9 +69,10 @@
 
         isTyping: el => !!el && ['INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName),
 
-        /** Recents.js calls this when fresh project data arrives; the tree listens for pin changes. */
-        setProjects(projects) {
+        /** Recents.js calls this when fresh project data arrives; the tree listens for pin and window changes. */
+        setProjects(projects, openKeys) {
             StartPage.projects = projects;
+            StartPage.openKeys = new Set(openKeys);
             document.dispatchEvent(new CustomEvent('startpage:projects'));
         }
     };

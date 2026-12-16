@@ -37,6 +37,10 @@
 	"activationEvents": [
 		"onStartupFinished"
 	],
+	"extensionKind": [
+		"ui",
+		"workspace"
+	],
 	"main": "./out/extension.js",
 	"l10n": "./l10n",
 	"contributes": {
@@ -214,7 +218,7 @@
 				},
 				"projectsStartPage.grid.rows": {
 					"type": "string",
-					"default": "auto",
+					"default": "5",
 					"enum": [
 						"auto",
 						"1",
@@ -237,7 +241,7 @@
 				},
 				"projectsStartPage.layout.maxWidth": {
 					"type": "string",
-					"default": "1280px",
+					"default": "1732px",
 					"pattern": "^\\s*\\d+(\\.\\d+)?\\s*(px|%)?\\s*$",
 					"patternErrorMessage": "%setting.layout.widthError%",
 					"markdownDescription": "%setting.layout.maxWidth%"
@@ -251,13 +255,15 @@
 				},
 				"projectsStartPage.layout.recentAlign": {
 					"type": "string",
-					"default": "center",
+					"default": "fill",
 					"enum": [
+						"fill",
 						"top",
 						"center",
 						"bottom"
 					],
 					"enumDescriptions": [
+						"%setting.layout.align.fill%",
 						"%setting.layout.align.top%",
 						"%setting.layout.align.center%",
 						"%setting.layout.align.bottom%"

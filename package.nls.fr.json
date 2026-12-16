@@ -25,6 +25,7 @@
   "setting.layout.heightError": "Taille en pixels ou en pourcentage, par ex. 720px ou 80 %",
   "setting.layout.maxWidth": "Largeur maximale de la page d’accueil : en pixels (`1280px`) ou en pourcentage de la fenêtre (`90 %`).",
   "setting.layout.maxHeight": "Hauteur maximale du dossier de projets : en pixels (`720px`) ou en pourcentage de la fenêtre (`80 %`). En dessous de cette limite, il occupe l’espace libre de la fenêtre. Une grille `auto` s’adapte à la même hauteur.",
+  "setting.layout.align.fill": "Étirer les cartes sur la hauteur du dossier de projets",
   "setting.layout.align.top": "Aligner en haut du dossier de projets",
   "setting.layout.align.center": "Centrer à côté du dossier de projets",
   "setting.layout.align.bottom": "Aligner en bas du dossier de projets",

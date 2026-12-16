@@ -25,6 +25,7 @@
   "setting.layout.heightError": "A size in pixels or percent, e.g. 720px or 80%",
   "setting.layout.maxWidth": "Maximum width of the start page: pixels (`1280px`) or a percentage of the window width (`90%`).",
   "setting.layout.maxHeight": "Maximum height of the projects folder: pixels (`720px`) or a percentage of the window height (`80%`). Below this it fills the free height of the window. An `auto` grid fills the same height.",
+  "setting.layout.align.fill": "Stretch the cards to the height of the projects folder",
   "setting.layout.align.top": "Line up with the top of the projects folder",
   "setting.layout.align.center": "Centre beside the projects folder",
   "setting.layout.align.bottom": "Line up with the bottom of the projects folder",
