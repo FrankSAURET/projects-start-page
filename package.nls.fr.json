@@ -14,6 +14,8 @@
   "command.removeRecents": "Retirer des éléments récents",
   "setting.projectsRoot": "Dossier affiché dans la colonne de gauche et utilisé pour **Nouveau projet**. Si ce champ est vide, le paramètre `#files.dialog.defaultPath#` est utilisé, puis votre dossier personnel.\n\nVous avez trouvé un problème ou une idée ? [Signalez-le](https://github.com/jwlei/projects-start-page/issues/new) ou [proposez une contribution](https://github.com/jwlei/projects-start-page/pulls).",
   "setting.projectIcons": "Icône associée à chaque dossier de projet : emoji/texte court ou chemin d’image (absolu ou relatif au projet). Le plus simple est de faire un clic droit sur un projet dans la page d’accueil. Sans icône définie, l’extension utilise les fichiers `icon.png`, `logo.svg`, `favicon.ico` et similaires présents dans le projet.",
+  "setting.iconBackground": "Couleur sous les icônes des cartes de projets récents, au format `#rgb` ou `#rrggbb`. Blanc par défaut, pour que les icônes sombres restent visibles avec un thème sombre. `auto` reprend la couleur du thème.",
+  "setting.iconBackgroundError": "auto, ou une couleur, par ex. #ffffff",
   "setting.newWindow.button": "Petit bouton sur chaque carte de projet récent",
   "setting.newWindow.modifier": "Ctrl+clic (Cmd+clic sur macOS)",
   "setting.newWindow.middle": "Clic avec le bouton du milieu",

@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import { getRecentEntries } from './recentProjects';
 import { FolderNode, isInside, listSubfolders, scanProjectsRoot } from './projectTree';
 import { buildIconLookup, pathKey, ResolvedIcon, resolveIcon } from './projectIcons';
-import { getConfiguredIcons, getGridSize, getHeaderSettings, getLayoutSettings, getNewWindowTriggers, getProjectsRoot } from './settings';
+import { getConfiguredIcons, getGridSize, getHeaderSettings, getIconColors, getLayoutSettings, getNewWindowTriggers, getProjectsRoot } from './settings';
 import { ProjectActions, ProjectContext } from './commands';
 import { ProjectStore, SortMode } from './projectStore';
 import { OpenWindows, uriKey } from './openWindows';
@@ -146,6 +146,7 @@ export class WelcomePanel {
             triggers: getNewWindowTriggers(),
             gridSize: getGridSize(),
             layout: getLayoutSettings(),
+            iconColors: getIconColors(),
             messages: {
                 pin: vscode.l10n.t('Pin to top'),
                 unpin: vscode.l10n.t('Unpin'),
