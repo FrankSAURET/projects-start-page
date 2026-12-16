@@ -20,7 +20,7 @@ VS Code's own welcome page lists a handful of recent folders. The start page ope
 - **Recent projects in a grid.** By default, three columns of seven projects, stretched to the height of the projects folder. You can set another number of columns and rows, or let the number of rows follow the height.
 - **Open projects highlighted.** Any project open in a VS Code window stands out in the grid and in the tree, and the page follows windows as they open and close.
 - **Search** by name, location, note or remote host, across every recent project.
-- **Sort** by recently opened, name or location, and **filter** from the same list: hide missing projects, or show only pinned ones.
+- **Sort** by recently opened, name or location, and **filter** with the two buttons next to the list: hide missing projects, or show only pinned ones.
 - **Pin** projects to the top with the pin button on each card. Pins stay even after VS Code drops a project from its recent list.
 - **Notes and colour tags** on each project, shown on the card and included in search.
 - **Custom icons**: an emoji, short text, or an image. Without one, it uses `icon.png`, `logo.svg`, `favicon.ico` and similar files it finds in the project.

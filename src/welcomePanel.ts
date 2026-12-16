@@ -158,7 +158,7 @@ export class WelcomePanel {
                 openInNewWindow: vscode.l10n.t('Open in new window'),
                 noRecentProjects: vscode.l10n.t('No recent projects found'),
                 noSearchResults: vscode.l10n.t('No recent projects match your search'),
-                allFiltered: vscode.l10n.t('All recent projects are hidden by the filters in the list above'),
+                allFiltered: vscode.l10n.t('All recent projects are hidden by the filters above'),
                 projectSingular: vscode.l10n.t('{0} project'),
                 projectPlural: vscode.l10n.t('{0} projects'),
                 filteredProjects: vscode.l10n.t('{0} of {1} projects')
@@ -205,18 +205,14 @@ export class WelcomePanel {
                     <h2>${escapeHtml(vscode.l10n.t('Recent Projects'))}</h2>
                     <div class="recent-tools">
                         <input class="recent-search" type="text" placeholder="${escapeHtml(vscode.l10n.t('Search name, location or note  ( / )'))}" spellcheck="false" aria-label="${escapeHtml(vscode.l10n.t('Search recent projects'))}">
-                        <select class="recent-sort" aria-label="${escapeHtml(vscode.l10n.t('Sort and filter recent projects'))}">
-                            <optgroup label="${escapeHtml(vscode.l10n.t('Sort'))}">
-                                <option value="recent">${escapeHtml(vscode.l10n.t('Recently opened'))}</option>
-                                <option value="name-asc">${escapeHtml(vscode.l10n.t('Name A-Z'))}</option>
-                                <option value="name-desc">${escapeHtml(vscode.l10n.t('Name Z-A'))}</option>
-                                <option value="location">${escapeHtml(vscode.l10n.t('Location'))}</option>
-                            </optgroup>
-                            <optgroup label="${escapeHtml(vscode.l10n.t('Filter'))}">
-                                <option data-filter="hideMissing" data-label="${escapeHtml(vscode.l10n.t('Hide missing'))}"></option>
-                                <option data-filter="pinnedOnly" data-label="${escapeHtml(vscode.l10n.t('Pinned only'))}"></option>
-                            </optgroup>
+                        <select class="recent-sort" aria-label="${escapeHtml(vscode.l10n.t('Sort recent projects'))}">
+                            <option value="recent">${escapeHtml(vscode.l10n.t('Recently opened'))}</option>
+                            <option value="name-asc">${escapeHtml(vscode.l10n.t('Name A-Z'))}</option>
+                            <option value="name-desc">${escapeHtml(vscode.l10n.t('Name Z-A'))}</option>
+                            <option value="location">${escapeHtml(vscode.l10n.t('Location'))}</option>
                         </select>
+                        ${filterButton('hideMissing', vscode.l10n.t('Hide missing'), HIDE_MISSING_SVG)}
+                        ${filterButton('pinnedOnly', vscode.l10n.t('Pinned only'), PINNED_ONLY_SVG)}
                     </div>
                 </div>
                 <div class="projects-grid" role="list" aria-label="${escapeHtml(vscode.l10n.t('Recent projects'))}"></div>
@@ -257,12 +253,18 @@ function treeRenderer(icons: Map<string, string>): (nodes: FolderNode[]) => stri
                     <span class="chevron">${expandable ? CHEVRON_SVG : ''}</span>
                     <span class="tree-icon">${iconHtml(resolveIcon(node.path, icons), fallbackIcon)}</span>
                     <span class="tree-name">${escapeHtml(node.name)}</span>
+                    <span class="tree-open sr-only"></span>
                     ${isGroup ? `<span class="tree-count">${node.children.length}</span>` : ''}
                 </div>
                 ${expandable ? `<ul role="group">${render(node.children)}</ul>` : ''}
             </li>`;
     }).join('');
     return render;
+}
+
+/** An on/off filter of the recent projects; recents.js keeps aria-pressed in step with the setting. */
+function filterButton(filter: keyof RecentFilters, label: string, svg: string): string {
+    return `<button class="filter-button" data-filter="${filter}" aria-pressed="false" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">${svg}</button>`;
 }
 
 function iconHtml(icon: ResolvedIcon, fallbackSvg: string): string {
@@ -295,6 +297,8 @@ const SETTINGS_SVG = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none
 const GROUP_SVG_16 = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 5V12C2 12.5523 2.44772 13 3 13H13C13.5523 13 14 12.5523 14 12V6C14 5.44772 13.5523 5 13 5H8L7 3H3C2.44772 3 2 3.44772 2 4V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 const PROJECT_SVG_16 = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4L2 8L6 12M10 4L14 8L10 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const CHEVRON_SVG = `<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 4L10 8L6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const HIDE_MISSING_SVG = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1.5 8C3 5 5.3 3.5 8 3.5S13 5 14.5 8C13 11 10.7 12.5 8 12.5S3 11 1.5 8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 13.5L13.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+const PINNED_ONLY_SVG = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9.5 1.5L14.5 6.5L11 8L8 11L8.5 13.5L2.5 7.5L5 8L8 5L9.5 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 11L1.5 14.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
 const NEW_PROJECT_SVG = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 5V12C2 12.5523 2.44772 13 3 13H13C13.5523 13 14 12.5523 14 12V6C14 5.44772 13.5523 5 13 5H8L7 3H3C2.44772 3 2 3.44772 2 4V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 7V11M6 9H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 const NEW_FILE_SVG = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M9 1H4C3.44772 1 3 1.44772 3 2V14C3 14.5523 3.44772 15 4 15H12C12.5523 15 13 14.5523 13 14V5L9 1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 1V5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 8V12M6 10H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 const OPEN_FOLDER_SVG = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 5V12C2 12.5523 2.44772 13 3 13H13C13.5523 13 14 12.5523 14 12V6C14 5.44772 13.5523 5 13 5H8L7 3H3C2.44772 3 2 3.44772 2 4V5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

@@ -20,10 +20,21 @@ body {
 .container {
     max-width: var(--max-width, 1280px); /* projectsStartPage.layout.maxWidth */
     width: 100%;
+    container-type: inline-size; /* see the @container rules at the end */
 }
 
 [hidden] {
     display: none !important;
+}
+
+/* Read by screen readers only, where a colour says the same on screen */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* Settings gear: faint until the pointer is near the top right corner */
@@ -185,8 +196,31 @@ select {
     min-width: 120px;
 }
 
-.recent-sort {
-    field-sizing: content; /* as wide as the chosen sort, not as the longest filter */
+.filter-button {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 0 6px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--vscode-icon-foreground, var(--vscode-foreground));
+    cursor: pointer;
+}
+
+.filter-button:hover {
+    background: var(--vscode-toolbar-hoverBackground, rgba(128, 128, 128, 0.2));
+}
+
+.filter-button[aria-pressed="true"] {
+    background: var(--vscode-inputOption-activeBackground, rgba(55, 148, 255, 0.3));
+    border-color: var(--vscode-inputOption-activeBorder, var(--vscode-focusBorder));
+    color: var(--vscode-inputOption-activeForeground, var(--vscode-foreground));
+}
+
+.filter-button:focus-visible {
+    outline: 1px solid var(--vscode-focusBorder);
+    outline-offset: 1px;
 }
 
 .projects-grid {
@@ -637,13 +671,14 @@ select {
     font-style: italic;
 }
 
-@media (max-width: 1000px) {
+/* The width of the page, not of the window: large margins or a small maxWidth narrow it too */
+@container (max-width: 950px) {
     .columns {
         grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 640px) {
+@container (max-width: 590px) {
     .actions {
         flex-direction: column;
         align-items: stretch;

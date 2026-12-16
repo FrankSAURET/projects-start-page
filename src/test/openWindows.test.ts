@@ -22,7 +22,7 @@ test('lists what live windows have open, and forgets a window that closes', () =
     assert.equal(mine.openKeys().size, 0);
 });
 
-test('drops files of crashed windows and of a previous boot, survives unreadable ones', () => {
+test('drops files of crashed windows and expired ones, survives unreadable ones', () => {
     const dir = tempDir();
     const windows = new OpenWindows(dir);
     assert.equal(windows.openKeys().size, 0); // folder not there yet
@@ -36,6 +36,35 @@ test('drops files of crashed windows and of a previous boot, survives unreadable
     fs.writeFileSync(path.join(dir, `${process.pid}.json`), '["file:///half');
     assert.equal(windows.openKeys().size, 0);
     assert.ok(!fs.existsSync(dead) && !fs.existsSync(old));
+});
+
+test('a window renews its file, and reports only real changes', t => {
+    const dir = tempDir();
+    const mine = new OpenWindows(dir);
+    const other = path.join(dir, `${process.ppid}.json`); // running, so only its age can tell
+    mine.announce(['file:///mine']);
+    fs.writeFileSync(other, '["file:///other"]');
+    let changes = 0;
+    mine.watch(() => changes++);
+    t.after(() => mine.dispose());
+
+    const own = path.join(dir, `${process.pid}.json`);
+    const aMinuteAgo = new Date(Date.now() - 60_000);
+    fs.utimesSync(own, aMinuteAgo, aMinuteAgo);
+    mine.renew();
+    assert.ok(fs.statSync(own).mtimeMs > Date.now() - 10_000);
+    assert.equal(changes, 0);
+
+    const expired = new Date(Date.now() - 10 * 60_000);
+    fs.utimesSync(other, expired, expired);
+    mine.renew();
+    assert.equal(changes, 1);
+    assert.deepEqual([...mine.openKeys()], ['file:///mine']);
+
+    fs.rmSync(own); // as another window does after a long sleep
+    mine.renew();
+    assert.ok(fs.existsSync(own));
+    assert.equal(changes, 1);
 });
 
 test('local paths ignore case except on Linux; remote ones never do', () => {

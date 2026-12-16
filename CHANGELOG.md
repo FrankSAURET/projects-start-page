@@ -6,7 +6,7 @@
 - French translation, including the readme.
 - Pin button on each card.
 - Projects open in a VS Code window are highlighted in the grid and the tree.
-- Filters in the sort list: hide missing projects, or show only pinned ones (`recent.hideMissing`, `recent.pinnedOnly`).
+- Filter buttons next to the sort list: hide missing projects, or show only pinned ones (`recent.hideMissing`, `recent.pinnedOnly`).
 - `layout.marginLeft` and `layout.marginRight` set the side margins of the page.
 - `layout.recentAlign` has a new value, `fill`, now the default: the cards stretch to the height of the projects folder.
 - `iconBackground` sets the colour behind the card icons. White by default; `auto` uses the theme's colour as before.
