@@ -26,12 +26,15 @@
         return words.every(word => haystack.includes(word));
     }
 
-    /** Filters, then sorts with pinned projects first; never mutates the input. */
+    /**
+     * Filters (search, hideMissing, pinnedOnly), then sorts with pinned projects first;
+     * never mutates the input.
+     */
     function arrange(projects, options) {
-        const query = (options && options.query) || '';
-        const compare = COMPARERS[options && options.sort] || COMPARERS.recent;
+        const { query = '', sort, hideMissing = false, pinnedOnly = false } = options || {};
+        const compare = COMPARERS[sort] || COMPARERS.recent;
         return projects
-            .filter(p => matches(p, query))
+            .filter(p => !(hideMissing && p.missing) && !(pinnedOnly && !p.pinned) && matches(p, query))
             .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || compare(a, b));
     }
 

@@ -20,6 +20,11 @@ export function activate(context: vscode.ExtensionContext) {
     const onProject = (id: string, run: (ctx: ProjectContext) => unknown) =>
         vscode.commands.registerCommand(id, (ctx?: ProjectContext) => ctx && run(ctx));
 
+    // The filters in the page's sort list only need fresh projects; every other setting reloads the page
+    const reloadSettings = Object.keys(context.extension.packageJSON.contributes.configuration.properties)
+        .filter(key => !key.startsWith(`${SECTION}.recent.`))
+        .concat('files.dialog.defaultPath');
+
     context.subscriptions.push(
         openWindows,
         vscode.workspace.onDidChangeWorkspaceFolders(() => openWindows.announce(currentProjectUris())),
@@ -37,8 +42,10 @@ export function activate(context: vscode.ExtensionContext) {
 
         // Icons, root folder and new-window settings show up immediately, also when edited in settings.json
         vscode.workspace.onDidChangeConfiguration(e => {
-            if (e.affectsConfiguration(SECTION) || e.affectsConfiguration('files.dialog.defaultPath')) {
+            if (reloadSettings.some(key => e.affectsConfiguration(key))) {
                 WelcomePanel.currentPanel?.refresh();
+            } else if (e.affectsConfiguration(`${SECTION}.recent`)) {
+                WelcomePanel.currentPanel?.sendProjects();
             }
         })
     );

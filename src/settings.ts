@@ -53,6 +53,24 @@ export function getGridSize(): string {
     return `${columns}x${rows}`;
 }
 
+/** On/off filters of the recent projects, also offered in the page's sort list. */
+export interface RecentFilters {
+    hideMissing: boolean;
+    pinnedOnly: boolean;
+}
+
+export function getRecentFilters(): RecentFilters {
+    const config = vscode.workspace.getConfiguration(SECTION);
+    return {
+        hideMissing: config.get<boolean>('recent.hideMissing', false),
+        pinnedOnly: config.get<boolean>('recent.pinnedOnly', false)
+    };
+}
+
+export async function updateRecentFilter(filter: keyof RecentFilters, on: boolean): Promise<void> {
+    await vscode.workspace.getConfiguration(SECTION).update(`recent.${filter}`, on, vscode.ConfigurationTarget.Global);
+}
+
 export interface HeaderSettings {
     show: boolean;
     title: string;
