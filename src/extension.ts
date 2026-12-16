@@ -5,6 +5,7 @@ import { ProjectStore } from './projectStore';
 import { OpenWindows } from './openWindows';
 import { SECTION } from './settings';
 import { showFeedbackMenu } from './settingsMenu';
+import { createStatusBarButton } from './statusBarButton';
 
 export function activate(context: vscode.ExtensionContext) {
     const store = new ProjectStore(context.globalState);
@@ -20,13 +21,15 @@ export function activate(context: vscode.ExtensionContext) {
     const onProject = (id: string, run: (ctx: ProjectContext) => unknown) =>
         vscode.commands.registerCommand(id, (ctx?: ProjectContext) => ctx && run(ctx));
 
-    // The filters in the page's sort list only need fresh projects; every other setting reloads the page
+    // The filters in the page's sort list only need fresh projects, and the status bar button is not on the page;
+    // every other setting reloads the page
     const reloadSettings = Object.keys(context.extension.packageJSON.contributes.configuration.properties)
-        .filter(key => !key.startsWith(`${SECTION}.recent.`))
+        .filter(key => !key.startsWith(`${SECTION}.recent.`) && !key.startsWith(`${SECTION}.statusBar.`))
         .concat('files.dialog.defaultPath');
 
     context.subscriptions.push(
         openWindows,
+        createStatusBarButton(),
         vscode.workspace.onDidChangeWorkspaceFolders(() => openWindows.announce(currentProjectUris())),
         vscode.commands.registerCommand('projectsStartPage.show', show),
         vscode.commands.registerCommand('projectsStartPage.newProject', () => actions.createNewProject()),

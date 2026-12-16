@@ -37,6 +37,7 @@
   "setting.layout.align.center": "Centre beside the projects folder",
   "setting.layout.align.bottom": "Line up with the bottom of the projects folder",
   "setting.layout.recentAlign": "Where Recent Projects sits beside the projects folder when it is shorter. Has no effect when `#projectsStartPage.grid.rows#` is `auto`, since the two are then the same height.",
+  "setting.statusBar.show": "Show a home button at the left of the status bar that opens the start page.",
   "setting.header.show": "Show the heading and subheading at the top of the start page.",
   "setting.header.titleDefault": "Welcome to VS Code",
   "setting.header.title": "Heading text. Leave empty to hide just the heading.",

@@ -303,6 +303,11 @@
 					],
 					"markdownDescription": "%setting.layout.recentAlign%"
 				},
+				"projectsStartPage.statusBar.show": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "%setting.statusBar.show%"
+				},
 				"projectsStartPage.header.show": {
 					"type": "boolean",
 					"default": true,
