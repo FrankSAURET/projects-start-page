@@ -2,6 +2,10 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.4
+
+1. ✅ Paramètre `iconBackground` : fond des icônes des cartes, `#ffffff` par défaut, `auto` pour la couleur du thème. Le texte et le dossier par défaut passent en sombre ou en clair selon ce fond (`src/iconBackground.ts`).
+
 # v0.1.0.3
 
 1. ✅ Paramètres `layout.marginLeft` et `layout.marginRight` (`auto` par défaut ; px ou %, plafonnés à 40 % de la fenêtre). Les deux définies : `layout.maxWidth` est ignoré.

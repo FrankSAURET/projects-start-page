@@ -26,6 +26,12 @@
     if (!marginLeft !== !marginRight) { rootStyle.setProperty('--page-justify', marginLeft ? 'flex-start' : 'flex-end'); }
     rootStyle.setProperty('--recent-align', { fill: 'start', top: 'start', center: 'center', bottom: 'end' }[layout.recentAlign] || 'start');
 
+    // Tile behind the card icons; absent for "auto", the CSS then uses the theme's colours
+    if (data.iconColors) {
+        rootStyle.setProperty('--icon-background', data.iconColors.background);
+        rootStyle.setProperty('--icon-foreground', data.iconColors.foreground);
+    }
+
     const MIN_EXPLORER_HEIGHT = 240;
     const toPixels = (length, windowSize) => length.unit === '%' ? windowSize * length.amount / 100 : length.amount;
 

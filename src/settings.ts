@@ -3,6 +3,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { pathKey } from './projectIcons';
 import { LayoutLength, parseLength, parseMargin } from './layoutLength';
+import { IconColors, parseIconBackground } from './iconBackground';
 
 export const SECTION = 'projectsStartPage';
 
@@ -37,6 +38,11 @@ export async function updateConfiguredIcon(folderPath: string, icon: string | un
         icons[path.normalize(folderPath)] = icon;
     }
     await vscode.workspace.getConfiguration(SECTION).update('projectIcons', icons, vscode.ConfigurationTarget.Global);
+}
+
+/** Colours behind and on the card icons; undefined ("auto") leaves them to the theme. */
+export function getIconColors(): IconColors | undefined {
+    return parseIconBackground(vscode.workspace.getConfiguration(SECTION).get('iconBackground'));
 }
 
 /** "columns x rows" for the page, e.g. "3x4" or "3xauto"; the page parses it (see parseGridSize). */

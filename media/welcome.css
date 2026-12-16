@@ -322,10 +322,15 @@ select {
     justify-content: center;
     width: 40px;
     height: 40px;
-    background: var(--vscode-button-secondaryBackground, rgba(128, 128, 128, 0.2));
+    /* projectsStartPage.iconBackground; unset ("auto") falls back to the theme */
+    background: var(--icon-background, var(--vscode-button-secondaryBackground, rgba(128, 128, 128, 0.2)));
     border-radius: 6px;
-    color: var(--vscode-symbolIcon-folderForeground, var(--vscode-icon-foreground, #dcb67a));
+    color: var(--icon-foreground, var(--vscode-symbolIcon-folderForeground, var(--vscode-icon-foreground, #dcb67a)));
     overflow: hidden;
+}
+
+.project-icon .icon-text {
+    color: var(--icon-foreground, var(--vscode-foreground));
 }
 
 .project-icon img {

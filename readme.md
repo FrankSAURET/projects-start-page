@@ -80,6 +80,7 @@ L’engrenage en haut à droite ouvre les paramètres et les liens de commentair
 | `projectsStartPage.header.subtitle` | `"Reprenez un projet récent ou trouvez-en un dans ${projectsRoot}"` | Texte du sous-titre. `${projectsRoot}` est remplacé par le chemin du dossier de projets. Vide, il est masqué. |
 | `projectsStartPage.newWindowTriggers` | `["modifierClick", "middleClick"]` | Façons d’ouvrir dans une nouvelle fenêtre : `button`, `modifierClick` (Ctrl/Cmd + clic) ou `middleClick`. |
 | `projectsStartPage.projectIcons` | `{}` | Icône par dossier : emoji, texte court ou chemin d’image. Le plus simple est de faire un clic droit sur un projet. |
+| `projectsStartPage.iconBackground` | `"#ffffff"` | Couleur sous les icônes des cartes, au format `#rgb` ou `#rrggbb`. `auto` reprend la couleur du thème. |
 
 ## Commentaires et contributions
 

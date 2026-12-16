@@ -10,6 +10,7 @@
 - Les projets ouverts dans une fenêtre de VS Code sont en surbrillance, dans la grille et dans l’arborescence. La page se met à jour quand une fenêtre s’ouvre ou se ferme.
 - Nouveaux paramètres `layout.marginLeft` et `layout.marginRight` : marges gauche et droite de la page, en pixels ou en pourcentage. Par défaut (`auto`), la page reste centrée comme avant.
 - Nouvelle valeur `fill` (par défaut) de `layout.recentAlign` : les cartes s’étirent sur la hauteur du dossier de projets.
+- Nouveau paramètre `iconBackground` : couleur sous les icônes des cartes. Blanc par défaut, pour que les icônes sombres restent visibles ; `auto` rétablit la couleur du thème.
 
 ### Modification
 
