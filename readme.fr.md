@@ -68,7 +68,7 @@ L’engrenage en haut à droite ouvre les paramètres et les liens de commentair
 | Paramètre | Valeur par défaut | Description |
 |---|---|---|
 | `projectsStartPage.projectsRoot` | `""` | Dossier affiché dans la colonne de gauche. Si vide, utilise `files.dialog.defaultPath`, puis votre dossier personnel. |
-| `projectsStartPage.recent.hideMissing` | `false` | Masquer les projets récents dont le dossier est introuvable, même épinglés. Réglable aussi dans la liste de tri. |
+| `projectsStartPage.recent.hideMissing` | `false` | Masquer les projets récents dont le dossier est introuvable. Les projets épinglés restent toujours affichés. Réglable aussi dans la liste de tri. |
 | `projectsStartPage.recent.pinnedOnly` | `false` | N’afficher que les projets épinglés. Réglable aussi dans la liste de tri. |
 | `projectsStartPage.grid.columns` | `3` | Nombre de colonnes de la grille des projets récents. |
 | `projectsStartPage.grid.rows` | `"7"` | Nombre de lignes : `auto` adapte la grille à la hauteur du dossier de projets, ou choisissez une valeur de 1 à 12. |

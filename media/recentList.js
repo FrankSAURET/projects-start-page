@@ -28,13 +28,13 @@
 
     /**
      * Filters (search, hideMissing, pinnedOnly), then sorts with pinned projects first;
-     * never mutates the input.
+     * never mutates the input. hideMissing spares pins: an unplugged drive must not make them vanish.
      */
     function arrange(projects, options) {
         const { query = '', sort, hideMissing = false, pinnedOnly = false } = options || {};
         const compare = COMPARERS[sort] || COMPARERS.recent;
         return projects
-            .filter(p => !(hideMissing && p.missing) && !(pinnedOnly && !p.pinned) && matches(p, query))
+            .filter(p => !(hideMissing && p.missing && !p.pinned) && !(pinnedOnly && !p.pinned) && matches(p, query))
             .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || compare(a, b));
     }
 

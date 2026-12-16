@@ -70,7 +70,7 @@ The gear in the top right corner opens the settings and the feedback links.
 | Setting | Default | Description |
 |---|---|---|
 | `projectsStartPage.projectsRoot` | `""` | Folder shown in the left column. Empty uses `files.dialog.defaultPath`, then your home folder. |
-| `projectsStartPage.recent.hideMissing` | `false` | Hide recent projects whose folder no longer exists, pinned ones included. Also in the sort list. |
+| `projectsStartPage.recent.hideMissing` | `false` | Hide recent projects whose folder no longer exists. Pinned projects always stay visible. Also in the sort list. |
 | `projectsStartPage.recent.pinnedOnly` | `false` | Show only pinned projects. Also in the sort list. |
 | `projectsStartPage.grid.columns` | `3` | Columns in the recent projects grid. |
 | `projectsStartPage.grid.rows` | `"7"` | Rows in the grid: `auto` fills the height of the projects folder, or a fixed number from 1 to 12. |
