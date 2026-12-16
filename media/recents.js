@@ -29,7 +29,7 @@
     let sort = app.data.sort;
     let filters = app.data.filters; // { hideMissing, pinnedOnly }, the projectsStartPage.recent.* settings
     let arranged = []; // all matches, in display order
-    let visible = [];  // the current page; keys 1-9 address its first nine
+    let visible = [];  // the current page
     let lastFocusIndex = 0;
     let reorderPending = false;
     let reorderFocusUri;
@@ -104,7 +104,8 @@
         el.title = (p.remote ? p.remote + '  ' : '') + p.location;
         el.setAttribute('data-vscode-context', menuContext(p));
 
-        const key = element('button', 'card-key', String(index + 1));
+        // Numbered across all pages, not from 1 on each page
+        const key = element('button', 'card-key', String(state.page * perPage + index + 1));
         key.title = positionLabel(p);
         key.setAttribute('aria-label', key.title);
         key.tabIndex = -1;
@@ -256,18 +257,19 @@
         if (!uris || reorderPending) { return; }
         reorderPending = true;
         reorderFocusUri = grid.contains(document.activeElement) && state.focusUri === p.uri ? p.uri : undefined;
-        app.post('reorderPins', { uris, ctx: contextOf(p) }); // ctx: p may be a new pin
+        // ctx only for a new pin: on a card unpinned meanwhile, the order is refused, not pinned again
+        app.post('reorderPins', { uris, ctx: p.pinned ? undefined : contextOf(p) });
         render();
     }
 
     function positionLabel(p) {
-        const pins = L.pinnedUris(app.projects, sort, filters.hideMissing).length;
+        const pins = L.pinnedUris(app.projects, sort).length;
         return p.pinned ? messages.pinPosition.replace('{0}', pins) : messages.pinAtPosition.replace('{0}', pins + 1);
     }
 
     /**
      * Turns a card's number into a field. It holds the rank among the pins, which differs from
-     * the number on the card during a search or on a later page. Empty when not pinned yet:
+     * the number on the card during a search. Empty when not pinned yet:
      * typing a position then pins the project there.
      */
     function editPosition(p) {
@@ -278,7 +280,7 @@
         input.type = 'text';
         input.inputMode = 'numeric';
         input.maxLength = 4;
-        input.value = p.pinned ? String(L.pinnedUris(app.projects, sort, filters.hideMissing).indexOf(p.uri) + 1) : '';
+        input.value = p.pinned ? String(L.pinnedUris(app.projects, sort).indexOf(p.uri) + 1) : '';
         input.title = positionLabel(p);
         input.setAttribute('aria-label', input.title);
 
@@ -291,7 +293,7 @@
             closePositionEditor();
             cardEl.focus();
             if (e.key === 'Enter' && /^\d+$/.test(text)) {
-                reorder(p, L.movePinTo(app.projects, sort, p.uri, Number(text), filters.hideMissing));
+                reorder(p, L.movePinTo(app.projects, sort, p.uri, Number(text)));
             }
         });
         input.addEventListener('blur', closePositionEditor);
@@ -393,9 +395,10 @@
         }
         // e.code, not e.key: Shift+1 gives "!" (or another symbol on non-US layouts)
         const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
-        if (digit && visible[digit[1] - 1]) {
+        // The number on the card, whatever the current page
+        if (digit && arranged[digit[1] - 1]) {
             e.preventDefault();
-            open(visible[digit[1] - 1], e.shiftKey);
+            open(arranged[digit[1] - 1], e.shiftKey);
         }
     });
 

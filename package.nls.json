@@ -23,7 +23,7 @@
   "setting.recent.hideMissing": "Hide recent projects whose folder no longer exists. Pinned projects always stay visible. Also in the sort list above the recent projects.",
   "setting.recent.pinnedOnly": "Show only pinned projects in the recent projects. Also in the sort list above the recent projects.",
   "setting.grid.columns": "Columns in the recent projects grid.",
-  "setting.grid.rows": "Rows in the recent projects grid. `auto` fills the height of the projects folder (see `#projectsStartPage.layout.maxHeight#`), so the number of projects per page follows the window size and `#projectsStartPage.grid.columns#`. Keys 1-9 open the first nine cards on a page.",
+  "setting.grid.rows": "Rows in the recent projects grid. `auto` fills the height of the projects folder (see `#projectsStartPage.layout.maxHeight#`), so the number of projects per page follows the window size and `#projectsStartPage.grid.columns#`. Keys 1-9 open the cards numbered 1 to 9, from any page.",
   "setting.grid.rows.auto": "As many rows as fit in the height of the projects folder; the cards stretch to fill it before a new page starts",
   "setting.layout.widthError": "A size in pixels or percent, e.g. 1280px or 90%",
   "setting.layout.heightError": "A size in pixels or percent, e.g. 720px or 80%",

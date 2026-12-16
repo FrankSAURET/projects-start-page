@@ -53,7 +53,7 @@ A folder counts as a project when it contains files or a `.git`/`.vscode` folder
 | Key | Action |
 |---|---|
 | Arrows, Home, End, PgUp, PgDn | Move between cards and pages |
-| `1`-`9` | Open the project in that slot |
+| `1`-`9` | Open the project with that number |
 | `Shift`+`1`-`9` | Open it in a new window |
 | `Enter` | Open the focused project (`Ctrl`+`Enter`: new window) |
 | `P` | Pin or unpin |
@@ -65,7 +65,7 @@ A folder counts as a project when it contains files or a `.git`/`.vscode` folder
 
 Right-click any project for the same actions, plus **Reveal in File Explorer**, **Set Icon...** and **Remove from Recents**. Middle-click or `Ctrl`+click opens a project in a new window.
 
-Every card shows its number on the page; the number keys open the first nine. The position you type counts the pinned projects shown, across all pages, and the others shift. Typing a position on an unpinned project pins it there. A number past the last pin puts the project right after it. Once you reorder pins, your order takes priority over the sort, and newly pinned projects come after the ones already ordered.
+Card numbers continue from one page to the next; keys `1`-`9` open the cards with those numbers, from any page. The position you type counts all pinned projects, across all pages, and the others shift. Typing a position on an unpinned project pins it there. A number past the last pin puts the project right after it. Once you reorder pins, your order takes priority over the sort, and newly pinned projects come after the ones already ordered.
 
 The gear in the top right corner opens the settings and the feedback links.
 

@@ -7,7 +7,7 @@
 - Pin button on each card.
 - Pinned projects can be reordered: arrows on the card, `Alt`+`Shift`+Left or Right, or type a position by clicking the card's number or pressing `N`. The order is kept and takes priority over the sort.
 - Home button at the left of the status bar that opens the start page at any time. Turn it off with `statusBar.show`.
-- Every card shows its number, not only the first nine.
+- Every card shows its number, counting on from one page to the next. Keys `1`-`9` open the cards with those numbers from any page.
 - Projects open in a VS Code window are highlighted in the grid and the tree.
 - Filter buttons next to the sort list: hide missing projects, or show only pinned ones (`recent.hideMissing`, `recent.pinnedOnly`). Pinned projects always stay visible, even when their folder is missing.
 - `layout.marginLeft` and `layout.marginRight` set the side margins of the page.
