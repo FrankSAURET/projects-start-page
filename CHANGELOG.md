@@ -19,6 +19,8 @@
 
 ### Correction
 
+- La page d’accueil s’affiche plus tôt au lancement : elle n’attend plus le démarrage de toutes les autres extensions.
+- La page ne se recharge plus à chaque fois qu’elle prend ou perd le focus.
 - Les paramètres de largeur et de hauteur de la page n’affichent plus d’erreur pour des tailles valides comme `1280px` ou `90%`.
 
 ## 0.1.0

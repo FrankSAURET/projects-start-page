@@ -2,6 +2,12 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.2
+
+1. ✅ Lancement lent : activation `*` au lieu de `onStartupFinished`, qui attendait toutes les extensions prioritaires (2 à 23 s de plus relevées dans les journaux). Rendu de la page mesuré à environ 80 ms, hors de cause.
+2. ✅ Page rechargée seulement quand elle redevient visible, plus à chaque changement de focus.
+3. ℹ️ Construction du `.vsix` : `vsce` exige `--allow-star-activation`.
+
 # v0.1.0.1
 
 1. ✅ Colonne « Projets » : 333 px au lieu de 499 (2/3), bornée à 26,67 % de la page.
