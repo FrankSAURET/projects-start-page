@@ -25,6 +25,56 @@ test('pinned projects come first in every sort', () => {
     }
 });
 
+test('custom pin order overrides the selected sort, while new pins follow it', () => {
+    const some = [
+        project('first', 3, { pinned: true, pinOrder: 1 }),
+        project('second', 2, { pinned: true, pinOrder: 0 }),
+        project('new-b', 1, { pinned: true }),
+        project('new-a', 0, { pinned: true }),
+        project('unpinned', 4)
+    ];
+    assert.deepEqual(names(list.arrange(some, { sort: 'name-asc' })), ['second', 'first', 'new-a', 'new-b', 'unpinned']);
+    assert.deepEqual(names(list.arrange(some, { sort: 'name-desc', query: 'first' })), ['first']);
+    assert.deepEqual(names(list.arrange(some, { sort: 'recent' })), ['second', 'first', 'new-a', 'new-b', 'unpinned']);
+});
+
+test('moving pins uses the full order, including hidden pins and other pages', () => {
+    const some = Array.from({ length: 15 }, (_, i) =>
+        project(`p${i}`, i, { uri: `p${i}`, pinned: true, missing: i === 9 }));
+    const moved = list.movePin(some, 'recent', 'p10', -1);
+    assert.deepEqual(moved.slice(8, 12), ['p8', 'p10', 'p9', 'p11']);
+    assert.equal(moved.length, 15);
+    assert.equal(list.movePin(some, 'recent', 'p0', -1), undefined);
+    assert.equal(list.movePin(some, 'recent', 'p14', 1), undefined);
+    assert.equal(list.movePin(some, 'recent', 'missing', 1), undefined);
+    assert.equal(some[9].name, 'p9');
+});
+
+test('a pin typed to a position shifts the others, and out-of-range means first or last', () => {
+    const some = ['a', 'b', 'c', 'd', 'e'].map((name, i) => project(name, i, { uri: name, pinned: true }));
+    some.push(project('loose', 9, { uri: 'loose' }));
+    const move = (uri: string, position: number) => list.movePinTo(some, 'recent', uri, position)?.join('');
+    assert.equal(move('e', 2), 'aebcd');
+    assert.equal(move('a', 4), 'bcdae');
+    assert.equal(move('c', 0), 'cabde');
+    assert.equal(move('c', 999), 'abdec');
+    assert.equal(move('c', 3), undefined);
+    assert.equal(move('c', NaN), undefined);
+    assert.equal(move('unknown', 1), undefined);
+    // Not pinned yet: joins the pins
+    assert.equal(list.movePinTo(some, 'recent', 'loose', 2).join(' '), 'a loose b c d e');
+    assert.equal(list.movePinTo(some, 'recent', 'loose', 20).join(' '), 'a b c d e loose');
+    assert.deepEqual(list.movePinTo([project('x', 0, { uri: 'x' })], 'recent', 'x', 3), ['x']);
+});
+
+test('a typed position counts only the pins on screen, and hidden ones are kept', () => {
+    const some = ['a', 'b', 'c', 'd'].map((name, i) => project(name, i, { uri: name, pinned: true, missing: name === 'b' }));
+    const move = (uri: string, position: number) => list.movePinTo(some, 'recent', uri, position, true)?.join('');
+    assert.equal(move('d', 2), 'abdc');
+    assert.equal(move('a', 3), 'bcda');
+    assert.equal(move('c', 2), undefined);
+});
+
 test('sorts by recency, by name with natural numbers, and by location', () => {
     assert.deepEqual(names(list.arrange(projects, { sort: 'recent' })), ['kept', 'zeta', 'Alpha', 'mod2', 'mod10', 'api']);
     assert.deepEqual(names(list.arrange(projects, { sort: 'name-asc' })), ['kept', 'Alpha', 'api', 'mod2', 'mod10', 'zeta']);

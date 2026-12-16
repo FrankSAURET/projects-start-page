@@ -60,12 +60,26 @@ export class WelcomePanel {
         this._panel.webview.onDidReceiveMessage(message => this._onMessage(message), null, this._disposables);
     }
 
-    private async _onMessage(message: { command: string; ctx?: ProjectContext; newWindow?: boolean; sort?: SortMode; filter?: keyof RecentFilters; on?: boolean; path?: string }) {
+    private async _onMessage(message: { command: string; ctx?: ProjectContext; newWindow?: boolean; sort?: SortMode; filter?: keyof RecentFilters; on?: boolean; path?: string; uris?: string[] }) {
         const ctx = message.ctx ?? {};
         switch (message.command) {
             case 'listFolder': return message.path && this._sendSubfolders(message.path);
             case 'open': return this._actions.open(ctx, message.newWindow === true);
             case 'togglePin': return this._actions.togglePin(ctx);
+            case 'reorderPins': {
+                try {
+                    if (!Array.isArray(message.uris) || !message.uris.every(uri => typeof uri === 'string')) {
+                        throw new Error('Invalid pinned project order');
+                    }
+                    await this._store.reorderPins(message.uris, ctx.projectUri && ctx.projectKind
+                        ? { uri: ctx.projectUri, kind: ctx.projectKind } : undefined);
+                } catch (error) {
+                    void vscode.window.showErrorMessage(vscode.l10n.t('Could not reorder pinned projects: {0}', String(error)));
+                } finally {
+                    await this.sendProjects(true);
+                }
+                return;
+            }
             case 'editNote': return this._actions.editNoteAndColor(ctx);
             case 'remove': return this._actions.remove(ctx);
             case 'setSort': return message.sort && this._actions.setSort(message.sort);
@@ -93,10 +107,10 @@ export class WelcomePanel {
     }
 
     /** Recent projects only, without reloading the page, so focus and search stay put. */
-    public async sendProjects() {
+    public async sendProjects(reorderComplete = false) {
         const openKeys = this._openWindows.openKeys();
         const projects = await this._buildProjects(openKeys);
-        await this._panel.webview.postMessage({ type: 'projects', projects, openKeys: [...openKeys], filters: getRecentFilters() });
+        await this._panel.webview.postMessage({ type: 'projects', projects, openKeys: [...openKeys], filters: getRecentFilters(), reorderComplete });
     }
 
     /** Children of an expanded project or subfolder, rendered with the same markup as the tree. */
@@ -152,6 +166,10 @@ export class WelcomePanel {
             messages: {
                 pin: vscode.l10n.t('Pin to top'),
                 unpin: vscode.l10n.t('Unpin'),
+                movePinEarlier: vscode.l10n.t('Move pinned project earlier'),
+                movePinLater: vscode.l10n.t('Move pinned project later'),
+                pinPosition: vscode.l10n.t('Change position among pinned projects (1 to {0})'),
+                pinAtPosition: vscode.l10n.t('Pin at a position (1 to {0})'),
                 open: vscode.l10n.t('Open'),
                 missing: vscode.l10n.t('Missing'),
                 workspace: vscode.l10n.t('Workspace'),

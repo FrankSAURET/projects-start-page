@@ -269,6 +269,40 @@ select {
     opacity: 0.6;
 }
 
+/* The number is a button that turns into a field for the position among the pins */
+button.card-key {
+    top: 2px;
+    right: 4px;
+    padding: 2px 4px;
+    border: none;
+    border-radius: 3px;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button.card-key:hover:enabled {
+    opacity: 1;
+    background: var(--vscode-toolbar-hoverBackground, rgba(128, 128, 128, 0.2));
+}
+
+.card-position {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    box-sizing: border-box;
+    width: 4.5ch;
+    padding: 1px 3px;
+    border: 1px solid var(--vscode-focusBorder);
+    border-radius: 3px;
+    outline: none;
+    background: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    font-family: inherit;
+    font-size: 0.85em;
+    text-align: right;
+}
+
 .card-buttons {
     position: absolute;
     bottom: 6px;
@@ -289,6 +323,23 @@ select {
 
 .card-new-window {
     display: none;
+}
+
+.card-move-earlier,
+.card-move-later {
+    visibility: hidden;
+}
+
+.project-card:hover .card-move-earlier,
+.project-card:hover .card-move-later,
+.project-card:focus-within .card-move-earlier,
+.project-card:focus-within .card-move-later {
+    visibility: visible;
+}
+
+.card-button:disabled {
+    opacity: 0.3;
+    cursor: default;
 }
 
 .project-card:hover .card-new-window,

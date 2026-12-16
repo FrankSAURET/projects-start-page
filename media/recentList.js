@@ -35,7 +35,45 @@
         const compare = COMPARERS[sort] || COMPARERS.recent;
         return projects
             .filter(p => !(hideMissing && p.missing) && !(pinnedOnly && !p.pinned) && matches(p, query))
-            .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) || compare(a, b));
+            .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) ||
+                (a.pinned ? ((a.pinOrder ?? Infinity) - (b.pinOrder ?? Infinity)) || compare(a, b) : compare(a, b)));
+    }
+
+    /** Reorder against all pins, including those hidden by search, filters or paging. */
+    function movePin(projects, sort, uri, direction) {
+        const uris = pinnedUris(projects, sort);
+        const index = uris.indexOf(uri);
+        const next = index + direction;
+        if (index < 0 || ![-1, 1].includes(direction) || next < 0 || next >= uris.length) {
+            return undefined;
+        }
+        [uris[index], uris[next]] = [uris[next], uris[index]];
+        return uris;
+    }
+
+    /** Pins in display order; with hideMissing, only those the page shows. */
+    function pinnedUris(projects, sort, hideMissing = false) {
+        return arrange(projects, { sort, hideMissing }).filter(project => project.pinned).map(project => project.uri);
+    }
+
+    /**
+     * Put a project at a 1-based position among the pins the page shows; the next ones shift.
+     * A project that is not pinned yet joins them. Positions outside the list mean its first or
+     * last place. Returns every pin, hidden ones included, or undefined when nothing moves.
+     */
+    function movePinTo(projects, sort, uri, position, hideMissing = false) {
+        if (!Number.isInteger(position) || !projects.some(project => project.uri === uri)) {
+            return undefined;
+        }
+        const before = pinnedUris(projects, sort);
+        const others = before.filter(other => other !== uri);
+        const shown = pinnedUris(projects, sort, hideMissing).filter(other => other !== uri);
+        const next = Math.max(position, 1) - 1;
+        // Placed against a pin on screen, so hidden ones do not offset the number typed
+        const at = next < shown.length ? others.indexOf(shown[next])
+            : shown.length ? others.indexOf(shown[shown.length - 1]) + 1 : 0;
+        const after = [...others.slice(0, at), uri, ...others.slice(at)];
+        return after.length === before.length && after.every((other, i) => other === before[i]) ? undefined : after;
     }
 
     function pageCount(total, perPage = DEFAULT_PER_PAGE) {
@@ -76,7 +114,7 @@
         return Math.floor((page * oldPerPage) / newPerPage);
     }
 
-    const api = { DEFAULT_PER_PAGE, matches, arrange, pageCount, clampPage, pageOf, parseGridSize, rowsThatFit, pageAfterResize };
+    const api = { DEFAULT_PER_PAGE, matches, arrange, pinnedUris, movePin, movePinTo, pageCount, clampPage, pageOf, parseGridSize, rowsThatFit, pageAfterResize };
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = api;
     } else {

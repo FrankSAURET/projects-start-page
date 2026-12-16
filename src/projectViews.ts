@@ -18,6 +18,7 @@ export interface ProjectView {
     folderPath?: string;
     missing: boolean;
     pinned: boolean;
+    pinOrder?: number;
     /** Open in some VS Code window right now. */
     isOpen: boolean;
     note?: string;
@@ -70,6 +71,7 @@ function toView(
         folderPath,
         missing,
         pinned: meta?.pinned === true,
+        pinOrder: meta?.pinOrder,
         isOpen: openKeys.has(uriKey(id)),
         note: meta?.note,
         color: meta?.color,
