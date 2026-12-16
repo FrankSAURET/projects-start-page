@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import * as os from 'os';
 import * as path from 'path';
 import { pathKey } from './projectIcons';
-import { LayoutLength, parseLength } from './layoutLength';
+import { LayoutLength, parseLength, parseMargin } from './layoutLength';
 
 export const SECTION = 'projectsStartPage';
 
@@ -43,7 +43,7 @@ export async function updateConfiguredIcon(folderPath: string, icon: string | un
 export function getGridSize(): string {
     const config = vscode.workspace.getConfiguration(SECTION);
     const columns = config.get<number>('grid.columns', 3);
-    const rows = String(config.get<string | number>('grid.rows', '5'));
+    const rows = String(config.get<string | number>('grid.rows', '7'));
     return `${columns}x${rows}`;
 }
 
@@ -69,16 +69,21 @@ const RECENT_ALIGNS: RecentAlign[] = ['fill', 'top', 'center', 'bottom'];
 
 export interface LayoutSettings {
     maxWidth: LayoutLength;
+    /** Side margins; undefined centres the page within maxWidth. */
+    marginLeft?: LayoutLength;
+    marginRight?: LayoutLength;
     maxHeight: LayoutLength;
     recentAlign: RecentAlign;
 }
 
-/** Page width and explorer height limits (px or % of the window), and the recent column's alignment. */
+/** Page width, side margins and explorer height limits (px or % of the window), and the recent column's alignment. */
 export function getLayoutSettings(): LayoutSettings {
     const config = vscode.workspace.getConfiguration(SECTION);
     const align = config.get<RecentAlign>('layout.recentAlign', 'fill');
     return {
-        maxWidth: parseLength(config.get('layout.maxWidth'), { amount: 1732, unit: 'px' }, 800, 6000),
+        maxWidth: parseLength(config.get('layout.maxWidth'), { amount: 1280, unit: 'px' }, 800, 6000),
+        marginLeft: parseMargin(config.get('layout.marginLeft')),
+        marginRight: parseMargin(config.get('layout.marginRight')),
         maxHeight: parseLength(config.get('layout.maxHeight'), { amount: 720, unit: 'px' }, 240, 4000),
         recentAlign: RECENT_ALIGNS.includes(align) ? align : 'fill'
     };

@@ -12,13 +12,13 @@ body {
     line-height: 1.5;
     min-height: 100vh;
     display: flex;
-    justify-content: center;
+    justify-content: var(--page-justify, center);
     align-items: center; /* centre the page vertically too; taller content just scrolls */
-    padding: 40px 24px;
+    padding: 40px var(--margin-right, 24px) 40px var(--margin-left, 24px); /* projectsStartPage.layout.marginLeft/Right */
 }
 
 .container {
-    max-width: var(--max-width, 1732px); /* projectsStartPage.layout.maxWidth */
+    max-width: var(--max-width, 1280px); /* projectsStartPage.layout.maxWidth */
     width: 100%;
 }
 
@@ -201,7 +201,7 @@ select {
 
 /* A fixed number of equal rows, at least as tall as the min-height recents.js gives the grid */
 .projects-grid.filled {
-    grid-template-rows: repeat(var(--rows, 5), minmax(96px, 1fr));
+    grid-template-rows: repeat(var(--rows, 7), minmax(96px, 1fr));
 }
 
 .project-card {

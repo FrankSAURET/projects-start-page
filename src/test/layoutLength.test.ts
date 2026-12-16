@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import * as assert from 'node:assert/strict';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import { parseLength, toPixels } from '../layoutLength';
+import { parseLength, parseMargin, toPixels } from '../layoutLength';
 
 const fallback = { amount: 720, unit: 'px' } as const;
 
@@ -31,6 +31,26 @@ test('the settings patterns in package.json accept valid sizes, defaults include
             assert.match(good, pattern, name);
         }
         for (const bad of ['', 'big', '-5px', '12em', 'd']) {
+            assert.doesNotMatch(bad, pattern, name);
+        }
+    }
+});
+
+test('margins: pixels, percentages, zero; auto and nonsense leave the page centred', () => {
+    assert.deepEqual(parseMargin('70px'), { amount: 70, unit: 'px' });
+    assert.deepEqual(parseMargin(' 5 % '), { amount: 5, unit: '%' });
+    assert.deepEqual(parseMargin('0'), { amount: 0, unit: 'px' });
+    for (const none of ['auto', '', 'big', '-5px', undefined]) {
+        assert.equal(parseMargin(none), undefined, String(none));
+    }
+    const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../../package.json'), 'utf8'));
+    for (const name of ['marginLeft', 'marginRight']) {
+        const setting = manifest.contributes.configuration.properties[`projectsStartPage.layout.${name}`];
+        const pattern = new RegExp(setting.pattern);
+        for (const good of [setting.default, '0', '70px', ' 5 % ']) {
+            assert.match(good, pattern, name);
+        }
+        for (const bad of ['', 'big', '-5px', '12em']) {
             assert.doesNotMatch(bad, pattern, name);
         }
     }

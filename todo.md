@@ -2,6 +2,13 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.3
+
+1. ✅ Paramètres `layout.marginLeft` et `layout.marginRight` (`auto` par défaut ; px ou %, plafonnés à 40 % de la fenêtre). Les deux définies : `layout.maxWidth` est ignoré.
+2. ✅ `layout.maxWidth` revient à 1280 px par défaut (marges d’origine).
+3. ✅ `grid.rows` : 7 lignes par défaut.
+4. ℹ️ Réglages personnels de Frank : marges de 70 px, 5 lignes.
+
 # v0.1.0.2
 
 1. ✅ Lancement lent : activation `*` au lieu de `onStartupFinished`, qui attendait toutes les extensions prioritaires (2 à 23 s de plus relevées dans les journaux). Rendu de la page mesuré à environ 80 ms, hors de cause.

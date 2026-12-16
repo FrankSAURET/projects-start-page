@@ -15,7 +15,7 @@ La page d’accueil intégrée à VS Code ne présente que quelques dossiers ré
 ## Fonctionnalités
 
 - **Votre dossier de projets sous forme d’arborescence.** Ouvrez tout ce qu’il contient, même les projets que vous n’avez pas ouverts récemment. Les groupes (dossiers ne contenant que d’autres dossiers) se déplient ; un clic ouvre un projet.
-- **Projets récents dans une grille.** Par défaut, trois colonnes de cinq projets, étirées sur la hauteur du dossier de projets. Vous pouvez choisir un autre nombre de colonnes et de lignes, ou laisser le nombre de lignes s’adapter à la hauteur.
+- **Projets récents dans une grille.** Par défaut, trois colonnes de sept projets, étirées sur la hauteur du dossier de projets. Vous pouvez choisir un autre nombre de colonnes et de lignes, ou laisser le nombre de lignes s’adapter à la hauteur.
 - **Projets ouverts en surbrillance.** Tout projet ouvert dans une fenêtre de VS Code ressort dans la grille comme dans l’arborescence, et la page suit les fenêtres qui s’ouvrent et se ferment.
 - **Recherche** par nom, emplacement, note ou hôte distant, parmi tous les projets récents.
 - **Tri** par date d’ouverture, nom ou emplacement.
@@ -69,8 +69,10 @@ L’engrenage en haut à droite ouvre les paramètres et les liens de commentair
 |---|---|---|
 | `projectsStartPage.projectsRoot` | `""` | Dossier affiché dans la colonne de gauche. Si vide, utilise `files.dialog.defaultPath`, puis votre dossier personnel. |
 | `projectsStartPage.grid.columns` | `3` | Nombre de colonnes de la grille des projets récents. |
-| `projectsStartPage.grid.rows` | `"5"` | Nombre de lignes : `auto` adapte la grille à la hauteur du dossier de projets, ou choisissez une valeur de 1 à 12. |
-| `projectsStartPage.layout.maxWidth` | `"1732px"` | Largeur maximale de la page : en pixels (`1280px`) ou en pourcentage de la fenêtre (`90%`). |
+| `projectsStartPage.grid.rows` | `"7"` | Nombre de lignes : `auto` adapte la grille à la hauteur du dossier de projets, ou choisissez une valeur de 1 à 12. |
+| `projectsStartPage.layout.maxWidth` | `"1280px"` | Largeur maximale de la page : en pixels (`1280px`) ou en pourcentage de la fenêtre (`90%`). Sans effet si les deux marges sont définies. |
+| `projectsStartPage.layout.marginLeft` | `"auto"` | Marge gauche : en pixels (`70px`) ou en pourcentage de la fenêtre (`5%`), 40 % au plus. `auto` centre la page dans la limite de `layout.maxWidth`. |
+| `projectsStartPage.layout.marginRight` | `"auto"` | Marge droite, mêmes valeurs. |
 | `projectsStartPage.layout.maxHeight` | `"720px"` | Hauteur maximale du dossier de projets : en pixels ou en pourcentage de la fenêtre (`80%`). En dessous de cette limite, il occupe l’espace libre de la fenêtre. |
 | `projectsStartPage.layout.recentAlign` | `"fill"` | `fill` étire les cartes sur la hauteur du dossier de projets ; `top`, `center` et `bottom` gardent leur hauteur naturelle et placent la colonne. |
 | `projectsStartPage.header.show` | `true` | Afficher le titre et le sous-titre. |

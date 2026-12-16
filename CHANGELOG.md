@@ -8,13 +8,13 @@
 - Traduction française complète de l’interface et du fichier readme.
 - Bouton punaise sur chaque carte pour épingler ou désépingler le projet en un clic.
 - Les projets ouverts dans une fenêtre de VS Code sont en surbrillance, dans la grille et dans l’arborescence. La page se met à jour quand une fenêtre s’ouvre ou se ferme.
+- Nouveaux paramètres `layout.marginLeft` et `layout.marginRight` : marges gauche et droite de la page, en pixels ou en pourcentage. Par défaut (`auto`), la page reste centrée comme avant.
 - Nouvelle valeur `fill` (par défaut) de `layout.recentAlign` : les cartes s’étirent sur la hauteur du dossier de projets.
 
 ### Modification
 
 - Colonne du dossier de projets réduite d’un tiers ; la place gagnée revient aux cartes.
-- Marges gauche et droite réduites : la page occupe jusqu’à 1732 pixels de large au lieu de 1280.
-- La grille affiche cinq lignes de projets par défaut. La valeur `auto` de `grid.rows` rétablit l’ancien comportement.
+- La grille affiche sept lignes de projets par défaut. La valeur `auto` de `grid.rows` rétablit l’ancien comportement.
 - Dans une fenêtre distante (SSH, WSL, conteneur), l’extension s’exécute sur votre machine et non plus sur l’hôte distant.
 
 ### Correction

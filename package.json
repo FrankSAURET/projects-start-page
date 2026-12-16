@@ -3,7 +3,7 @@
 	"displayName": "Projects Start Page",
 	"description": "%extension.description%",
 	"version": "0.1.0",
-	"buildNumber": 2,
+	"buildNumber": 3,
 	"publisher": "jwlei",
 	"license": "MIT",
 	"icon": "images/icon.png",
@@ -219,7 +219,7 @@
 				},
 				"projectsStartPage.grid.rows": {
 					"type": "string",
-					"default": "5",
+					"default": "7",
 					"enum": [
 						"auto",
 						"1",
@@ -242,10 +242,24 @@
 				},
 				"projectsStartPage.layout.maxWidth": {
 					"type": "string",
-					"default": "1732px",
+					"default": "1280px",
 					"pattern": "^\\s*\\d+(\\.\\d+)?\\s*(px|%)?\\s*$",
 					"patternErrorMessage": "%setting.layout.widthError%",
 					"markdownDescription": "%setting.layout.maxWidth%"
+				},
+				"projectsStartPage.layout.marginLeft": {
+					"type": "string",
+					"default": "auto",
+					"pattern": "^\\s*(auto|\\d+(\\.\\d+)?\\s*(px|%)?)\\s*$",
+					"patternErrorMessage": "%setting.layout.marginError%",
+					"markdownDescription": "%setting.layout.marginLeft%"
+				},
+				"projectsStartPage.layout.marginRight": {
+					"type": "string",
+					"default": "auto",
+					"pattern": "^\\s*(auto|\\d+(\\.\\d+)?\\s*(px|%)?)\\s*$",
+					"patternErrorMessage": "%setting.layout.marginError%",
+					"markdownDescription": "%setting.layout.marginRight%"
 				},
 				"projectsStartPage.layout.maxHeight": {
 					"type": "string",
