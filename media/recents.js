@@ -43,13 +43,10 @@
 
     search.value = state.query;
     sortSelect.value = sort;
-    const filterOptions = Array.from(sortSelect.querySelectorAll('option[data-filter]'));
+    const filterButtons = Array.from(document.querySelectorAll('.filter-button'));
 
-    /** A native list has no check boxes, so the ticks are part of the text. */
     function showFilters() {
-        filterOptions.forEach(option => {
-            option.textContent = (filters[option.dataset.filter] ? '☑ ' : '☐ ') + option.dataset.label;
-        });
+        filterButtons.forEach(button => button.setAttribute('aria-pressed', String(!!filters[button.dataset.filter])));
     }
 
     /** The fields the extension needs to act on a project (see ProjectContext in commands.ts). */
@@ -110,7 +107,7 @@
         const key = element('button', 'card-key', String(index + 1));
         key.title = positionLabel(p);
         key.setAttribute('aria-label', key.title);
-        key.tabIndex = -1; // N does the same from the keyboard
+        key.tabIndex = -1;
         key.disabled = reorderPending;
         el.append(key);
         el.append(iconElement(p.icon));
@@ -155,7 +152,7 @@
         button.innerHTML = svg; // constant markup, no user data
         button.title = label;
         button.setAttribute('aria-label', label);
-        button.tabIndex = -1; // the card holds the focus; P and the menu do the same from the keyboard
+        button.tabIndex = -1; // until its card is the active one, see setActiveCard
         return button;
     }
 
@@ -166,7 +163,9 @@
         arranged = L.arrange(app.projects, { query: state.query, sort, ...filters });
         state.page = L.clampPage(state.page, arranged.length, perPage);
         visible = L.pageOf(arranged, state.page, perPage);
+        const wasEmpty = grid.hidden;
         grid.replaceChildren(...visible.map(card));
+        grid.hidden = visible.length === 0; // its reserved height would push the message off the screen
 
         const searching = state.query.trim() !== '';
         const filtering = searching || arranged.length < app.projects.length;
@@ -190,14 +189,24 @@
             target = cards[Math.min(lastFocusIndex, cards.length - 1)];
         }
         if (target) {
-            target.tabIndex = 0;
+            setActiveCard(target);
             if (focusWasInGrid) { target.focus(); }
         }
         app.save();
+        if (wasEmpty && !grid.hidden) { layoutRows(); } // not measured while hidden
     }
 
     function cardElements() {
         return Array.from(grid.querySelectorAll('.project-card'));
+    }
+
+    /** Only the active card and its buttons are in the Tab order. */
+    function setActiveCard(active) {
+        cardElements().forEach(cardEl => {
+            const tabIndex = cardEl === active ? 0 : -1;
+            cardEl.tabIndex = tabIndex;
+            cardEl.querySelectorAll('button').forEach(button => { button.tabIndex = tabIndex; });
+        });
     }
 
     function projectOf(el) {
@@ -328,7 +337,7 @@
     grid.addEventListener('focusin', e => {
         const cardEl = e.target.closest('.project-card');
         if (!cardEl) { return; }
-        cardElements().forEach(c => { c.tabIndex = c === cardEl ? 0 : -1; });
+        setActiveCard(cardEl);
         state.focusUri = cardEl.dataset.uri;
         lastFocusIndex = cardElements().indexOf(cardEl);
         app.save();
@@ -345,6 +354,7 @@
             return;
         }
         if (e.altKey) { return; }
+        if (e.key === 'Enter' && e.target.closest('button')) { return; } // presses the button, not the card
         const index = visible.indexOf(p);
         const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
@@ -412,28 +422,20 @@
         }
     });
 
-    // The list holds the sort modes and two on/off filters; picking a filter keeps the sort selected
     sortSelect.addEventListener('change', () => {
-        const filter = sortSelect.selectedOptions[0].dataset.filter;
+        sort = sortSelect.value;
         state.page = 0;
-        if (filter) {
-            sortSelect.value = sort;
-            filters = { ...filters, [filter]: !filters[filter] };
-            showFilters();
-            app.post('setFilter', { filter, on: filters[filter] });
-        } else {
-            sort = sortSelect.value;
-            app.post('setSort', { sort });
-        }
+        app.post('setSort', { sort });
         render();
     });
-    // Arrows on the closed list would pick each option on the way, switching filters: open it instead
-    sortSelect.addEventListener('keydown', e => {
-        if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) && !e.altKey && sortSelect.showPicker) {
-            e.preventDefault();
-            sortSelect.showPicker();
-        }
-    });
+    filterButtons.forEach(button => button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filters = { ...filters, [filter]: !filters[filter] };
+        state.page = 0;
+        showFilters();
+        app.post('setFilter', { filter, on: filters[filter] });
+        render();
+    }));
 
     prevButton.addEventListener('click', () => { state.page--; render(); });
     nextButton.addEventListener('click', () => { state.page++; render(); });
@@ -467,6 +469,7 @@
      * nothing to match, so the grid falls back to its default rows.
      */
     function fitRows() {
+        if (grid.hidden) { return; }
         const stacked = recentSection.offsetTop !== foldersSection.offsetTop;
         let rows = gridSize.rows;
         if (stacked) {
@@ -497,6 +500,7 @@
      * height. Only a minimum, so on a low window the rows keep a readable height and the page scrolls.
      */
     function fillRows() {
+        if (grid.hidden) { return; }
         const stacked = recentSection.offsetTop !== foldersSection.offsetTop;
         grid.classList.toggle('filled', !stacked);
         grid.style.removeProperty('min-height');
@@ -508,12 +512,16 @@
         grid.style.minHeight = `${Math.max(0, height)}px`;
     }
 
+    function layoutRows() {
+        if (gridSize.auto) {
+            fitRows();
+        } else if (app.fillHeight) {
+            fillRows();
+        }
+    }
+
     showFilters();
     render();
     // welcome.js sends this on load and on resize, after it has sized the explorer
-    if (gridSize.auto) {
-        document.addEventListener('startpage:layout', fitRows);
-    } else if (app.fillHeight) {
-        document.addEventListener('startpage:layout', fillRows);
-    }
+    document.addEventListener('startpage:layout', layoutRows);
 })();
