@@ -19,7 +19,7 @@ La page d’accueil intégrée à VS Code ne présente que quelques dossiers ré
 - **Projets ouverts en surbrillance.** Tout projet ouvert dans une fenêtre de VS Code ressort dans la grille comme dans l’arborescence, et la page suit les fenêtres qui s’ouvrent et se ferment.
 - **Recherche** par nom, emplacement, note ou hôte distant, parmi tous les projets récents.
 - **Tri** par date d’ouverture, nom ou emplacement, et **filtres** dans la même liste : masquer les projets introuvables, n’afficher que les épinglés.
-- **Épinglage** des projets en haut de la liste, avec le bouton punaise de chaque carte. Les épingles restent même si VS Code retire un projet de sa liste récente.
+- **Épinglage** des projets en haut de la liste, avec le bouton punaise de chaque carte. Réorganisez-les avec les flèches sur les cartes, ou cliquez sur le numéro d’une carte pour saisir sa position. Les épingles et leur ordre restent même si VS Code retire un projet de sa liste récente.
 - **Notes et étiquettes de couleur** sur chaque projet, affichées sur sa carte et prises en compte par la recherche.
 - **Icônes personnalisées** : emoji, texte court ou image. Sinon, l’extension utilise les fichiers `icon.png`, `logo.svg`, `favicon.ico` et similaires trouvés dans le projet.
 - **Projets distants et multi-racines** (SSH, WSL, conteneurs de développement, Codespaces, fichiers `.code-workspace`) rouverts exactement comme ils étaient.
@@ -32,7 +32,7 @@ Les épingles, notes, couleurs et le mode de tri sont synchronisés entre vos ma
 
 1. Installez Projects Start Page.
 2. Définissez `projectsStartPage.projectsRoot` sur le dossier contenant vos projets (par exemple `C:\Projects` ou `~/code`). Si le paramètre est vide, l’extension utilise `files.dialog.defaultPath` de VS Code, puis votre dossier personnel.
-3. Ouvrez une nouvelle fenêtre. La page d’accueil apparaît à chaque démarrage de VS Code sans dossier. Vous pouvez aussi exécuter **Projects Start Page : Afficher la page d’accueil** depuis la palette de commandes.
+3. Ouvrez une nouvelle fenêtre. La page d’accueil apparaît à chaque démarrage de VS Code sans dossier. À tout moment, le bouton « maison » à gauche de la barre d’état l’ouvre aussi, de même que la commande **Projects Start Page : Afficher la page d’accueil** de la palette.
 
 Au premier lancement, l’extension définit `workbench.startupEditor` sur `none` afin que la page d’accueil de VS Code ne s’ouvre pas en même temps.
 
@@ -55,11 +55,15 @@ Un dossier est considéré comme un projet s’il contient des fichiers ou un ma
 | `Maj` + `1` à `9` | Ouvrir le projet dans une nouvelle fenêtre |
 | `Entrée` | Ouvrir le projet sélectionné (`Ctrl` + `Entrée` : nouvelle fenêtre) |
 | `P` | Épingler ou désépingler |
+| `Alt` + `Maj` + flèche gauche ou droite | Déplacer un projet épinglé d’une place |
+| `N` | Saisir la position du projet parmi les épinglés ; l’épingle s’il ne l’est pas (`Entrée` : valider, `Échap` : annuler) |
 | `T` | Modifier la note et la couleur |
 | `Suppr` | Retirer des projets récents un projet manquant |
 | `/` | Rechercher |
 
 Faites un clic droit sur un projet pour accéder aux mêmes actions, ainsi qu’à **Afficher dans l’Explorateur de fichiers**, **Choisir une icône...** et **Retirer des éléments récents**. Un clic du milieu ou `Ctrl` + clic ouvre un projet dans une nouvelle fenêtre.
+
+Chaque carte est numérotée sur sa page ; les raccourcis numériques ouvrent les neuf premières. La position saisie est le rang parmi les épinglés affichés, toutes pages comprises ; les autres se décalent. Sur un projet non épinglé, elle l’épingle à cet endroit. Au-delà du nombre d’épinglés, le projet se place juste après le dernier. Après une réorganisation, l’ordre choisi passe avant le tri, et les nouveaux épinglés viennent après ceux déjà réorganisés.
 
 L’engrenage en haut à droite ouvre les paramètres et les liens de commentaires.
 
@@ -77,6 +81,7 @@ L’engrenage en haut à droite ouvre les paramètres et les liens de commentair
 | `projectsStartPage.layout.marginRight` | `"auto"` | Marge droite, mêmes valeurs. |
 | `projectsStartPage.layout.maxHeight` | `"720px"` | Hauteur maximale du dossier de projets : en pixels ou en pourcentage de la fenêtre (`80%`). En dessous de cette limite, il occupe l’espace libre de la fenêtre. |
 | `projectsStartPage.layout.recentAlign` | `"fill"` | `fill` étire les cartes sur la hauteur du dossier de projets ; `top`, `center` et `bottom` gardent leur hauteur naturelle et placent la colonne. |
+| `projectsStartPage.statusBar.show` | `true` | Afficher le bouton « maison » à gauche de la barre d’état. |
 | `projectsStartPage.header.show` | `true` | Afficher le titre et le sous-titre. |
 | `projectsStartPage.header.title` | `"Bienvenue dans VS Code"` | Texte du titre. Vide, il est masqué. |
 | `projectsStartPage.header.subtitle` | `"Reprenez un projet récent ou trouvez-en un dans ${projectsRoot}"` | Texte du sous-titre. `${projectsRoot}` est remplacé par le chemin du dossier de projets. Vide, il est masqué. |

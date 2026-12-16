@@ -5,6 +5,9 @@
 - The start page, menus, prompts, commands and settings can be translated and follow VS Code's display language. English stays the default.
 - French translation, including the readme.
 - Pin button on each card.
+- Pinned projects can be reordered: arrows on the card, `Alt`+`Shift`+Left or Right, or type a position by clicking the card's number or pressing `N`. The order is kept and takes priority over the sort.
+- Home button at the left of the status bar that opens the start page at any time. Turn it off with `statusBar.show`.
+- Every card shows its number, not only the first nine.
 - Projects open in a VS Code window are highlighted in the grid and the tree.
 - Filters in the sort list: hide missing projects, or show only pinned ones (`recent.hideMissing`, `recent.pinnedOnly`).
 - `layout.marginLeft` and `layout.marginRight` set the side margins of the page.

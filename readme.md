@@ -21,7 +21,7 @@ VS Code's own welcome page lists a handful of recent folders. The start page ope
 - **Open projects highlighted.** Any project open in a VS Code window stands out in the grid and in the tree, and the page follows windows as they open and close.
 - **Search** by name, location, note or remote host, across every recent project.
 - **Sort** by recently opened, name or location, and **filter** from the same list: hide missing projects, or show only pinned ones.
-- **Pin** projects to the top with the pin button on each card. Pins stay even after VS Code drops a project from its recent list.
+- **Pin** projects to the top with the pin button on each card. Reorder them with the arrows on the cards, or click a card's number to type its position. Pins and their order stay even after VS Code drops a project from its recent list.
 - **Notes and colour tags** on each project, shown on the card and included in search.
 - **Custom icons**: an emoji, short text, or an image. Without one, it uses `icon.png`, `logo.svg`, `favicon.ico` and similar files it finds in the project.
 - **Remote and multi-root projects** (SSH, WSL, Dev Containers, Codespaces, `.code-workspace` files) reopen exactly as they were.
@@ -34,7 +34,7 @@ Pins, notes, colours and the sort order follow you between machines with Setting
 
 1. Install Projects Start Page.
 2. Set `projectsStartPage.projectsRoot` to the folder that holds your projects (for example `C:\Projects` or `~/code`). If it is empty, it uses VS Code's `files.dialog.defaultPath`, then your home folder.
-3. Open a new window. The start page appears whenever VS Code starts without a folder. You can also run **Projects Start Page: Show Start Page** from the Command Palette.
+3. Open a new window. The start page appears whenever VS Code starts without a folder. At any time, the home button at the left of the status bar opens it too, and so does **Projects Start Page: Show Start Page** in the Command Palette.
 
 On first run, the extension sets `workbench.startupEditor` to `none` so VS Code's own welcome page does not open as well.
 
@@ -57,11 +57,15 @@ A folder counts as a project when it contains files or a `.git`/`.vscode` folder
 | `Shift`+`1`-`9` | Open it in a new window |
 | `Enter` | Open the focused project (`Ctrl`+`Enter`: new window) |
 | `P` | Pin or unpin |
+| `Alt`+`Shift`+Left or Right | Move a pinned project one place |
+| `N` | Type the project's position among the pins; pins it if needed (`Enter` confirms, `Escape` cancels) |
 | `T` | Edit note and colour |
 | `Delete` | Remove a missing project from recents |
 | `/` | Search |
 
 Right-click any project for the same actions, plus **Reveal in File Explorer**, **Set Icon...** and **Remove from Recents**. Middle-click or `Ctrl`+click opens a project in a new window.
+
+Every card shows its number on the page; the number keys open the first nine. The position you type counts the pinned projects shown, across all pages, and the others shift. Typing a position on an unpinned project pins it there. A number past the last pin puts the project right after it. Once you reorder pins, your order takes priority over the sort, and newly pinned projects come after the ones already ordered.
 
 The gear in the top right corner opens the settings and the feedback links.
 
@@ -79,6 +83,7 @@ The gear in the top right corner opens the settings and the feedback links.
 | `projectsStartPage.layout.marginRight` | `"auto"` | Right margin, same values. |
 | `projectsStartPage.layout.maxHeight` | `"720px"` | Maximum height of the projects folder: pixels or percent of the window (`80%`). Below that it fills the free height of the window. |
 | `projectsStartPage.layout.recentAlign` | `"fill"` | `fill` stretches the cards to the height of the projects folder; `top`, `center` and `bottom` keep their natural height and place the column. |
+| `projectsStartPage.statusBar.show` | `true` | Show the home button at the left of the status bar. |
 | `projectsStartPage.header.show` | `true` | Show the heading and subheading. |
 | `projectsStartPage.header.title` | `"Welcome to VS Code"` | Heading text. Empty hides it. |
 | `projectsStartPage.header.subtitle` | `"Pick up a recent project, or find one in ${projectsRoot}"` | Subheading text. `${projectsRoot}` becomes your projects folder. Empty hides it. |
