@@ -167,6 +167,7 @@ export class WelcomePanel {
                 unpin: vscode.l10n.t('Unpin'),
                 movePinEarlier: vscode.l10n.t('Move pinned project earlier'),
                 movePinLater: vscode.l10n.t('Move pinned project later'),
+                pinPosition: vscode.l10n.t('Change position among pinned projects (1 to {0})'),
                 open: vscode.l10n.t('Open'),
                 missing: vscode.l10n.t('Missing'),
                 workspace: vscode.l10n.t('Workspace'),

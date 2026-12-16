@@ -33,6 +33,7 @@
     let lastFocusIndex = 0;
     let reorderPending = false;
     let reorderFocusUri;
+    let positionEditor; // { input, key, stale } while a pin's new position is being typed
 
     const FOLDER_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 7V17C3 18.1046 3.89543 19 5 19H19C20.1046 19 21 18.1046 21 17V9C21 7.89543 20.1046 7 19 7H12L10 5H5C3.89543 5 3 5.89543 3 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const PIN_SVG = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M9.5 1.5L14.5 6.5L11 8L8 11L8.5 13.5L2.5 7.5L5 8L8 5L9.5 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 11L1.5 14.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
@@ -106,7 +107,14 @@
         el.title = (p.remote ? p.remote + '  ' : '') + p.location;
         el.setAttribute('data-vscode-context', menuContext(p));
 
-        el.append(element('span', 'card-key', String(index + 1)));
+        const key = element(p.pinned ? 'button' : 'span', 'card-key', String(index + 1));
+        if (p.pinned) {
+            key.title = positionLabel();
+            key.setAttribute('aria-label', key.title);
+            key.tabIndex = -1; // N does the same from the keyboard
+            key.disabled = reorderPending;
+        }
+        el.append(key);
         el.append(iconElement(p.icon));
 
         const info = element('div', 'project-info');
@@ -126,8 +134,8 @@
 
         const buttons = element('div', 'card-buttons');
         if (p.pinned) {
-            const pins = L.arrange(app.projects, { sort }).filter(project => project.pinned);
-            const pinIndex = pins.findIndex(project => project.uri === p.uri);
+            const pins = L.pinnedUris(app.projects, sort);
+            const pinIndex = pins.indexOf(p.uri);
             const earlier = cardButton('card-move-earlier', EARLIER_SVG, messages.movePinEarlier);
             const later = cardButton('card-move-later', LATER_SVG, messages.movePinLater);
             earlier.disabled = reorderPending || pinIndex === 0;
@@ -155,6 +163,7 @@
 
     function render() {
         const focusWasInGrid = grid.contains(document.activeElement);
+        positionEditor = undefined; // its card is about to be replaced
 
         arranged = L.arrange(app.projects, { query: state.query, sort, ...filters });
         state.page = L.clampPage(state.page, arranged.length, perPage);
@@ -233,13 +242,63 @@
     }
 
     function movePin(p, direction) {
-        if (!p.pinned || reorderPending) { return; }
-        const uris = L.movePin(app.projects, sort, p.uri, direction);
-        if (!uris) { return; }
+        reorder(p, L.movePin(app.projects, sort, p.uri, direction));
+    }
+
+    function reorder(p, uris) {
+        if (!uris || reorderPending) { return; }
         reorderPending = true;
         reorderFocusUri = grid.contains(document.activeElement) && state.focusUri === p.uri ? p.uri : undefined;
         app.post('reorderPins', { uris });
         render();
+    }
+
+    function positionLabel() {
+        return messages.pinPosition.replace('{0}', L.pinnedUris(app.projects, sort).length);
+    }
+
+    /**
+     * Turns a pinned card's number into a field. It holds the rank among all pins, which differs
+     * from the number on the card when a search, a filter or a later page is showing.
+     */
+    function editPosition(p) {
+        const cardEl = cardElements()[visible.indexOf(p)];
+        if (!p.pinned || reorderPending || positionEditor || !cardEl) { return; }
+        const key = cardEl.querySelector('.card-key');
+        const input = element('input', 'card-position');
+        input.type = 'text';
+        input.inputMode = 'numeric';
+        input.maxLength = 4;
+        input.value = String(L.pinnedUris(app.projects, sort).indexOf(p.uri) + 1);
+        input.title = positionLabel();
+        input.setAttribute('aria-label', input.title);
+
+        // The card and the page have their own clicks and keys (open, 1-9, arrows...)
+        ['click', 'auxclick', 'keydown'].forEach(type => input.addEventListener(type, e => e.stopPropagation()));
+        input.addEventListener('keydown', e => {
+            if (e.key !== 'Enter' && e.key !== 'Escape') { return; }
+            e.preventDefault();
+            const text = input.value.trim();
+            closePositionEditor();
+            cardEl.focus();
+            if (e.key === 'Enter' && /^\d+$/.test(text)) {
+                reorder(p, L.movePinTo(app.projects, sort, p.uri, Number(text)));
+            }
+        });
+        input.addEventListener('blur', closePositionEditor);
+
+        positionEditor = { input, key, stale: false };
+        key.replaceWith(input);
+        input.focus();
+        input.select();
+    }
+
+    function closePositionEditor() {
+        if (!positionEditor) { return; }
+        const { input, key, stale } = positionEditor;
+        positionEditor = undefined; // first: removing the field fires blur again
+        input.replaceWith(key);
+        if (stale) { setTimeout(render); } // once the focus has settled
     }
 
     // Mouse
@@ -252,6 +311,10 @@
         }
         if (e.target.closest('.card-move-earlier, .card-move-later')) {
             movePin(p, e.target.closest('.card-move-earlier') ? -1 : 1);
+            return;
+        }
+        if (e.target.closest('button.card-key')) {
+            editPosition(p);
             return;
         }
         open(p, !!e.target.closest('.card-new-window') || app.isNewWindowClick(e));
@@ -296,6 +359,7 @@
             case 'PageUp': goToPage(state.page - 1, 0); break;
             case 'Enter': open(p, e.ctrlKey || e.metaKey || e.shiftKey); break;
             case 'p': app.post('togglePin', { ctx: contextOf(p) }); break;
+            case 'n': editPosition(p); break;
             case 't': app.post('editNote', { ctx: contextOf(p) }); break;
             case 'Delete':
                 if (!p.missing) { return; }
@@ -389,7 +453,11 @@
                 }
                 reorderFocusUri = undefined;
             }
-            render();
+            if (positionEditor) {
+                positionEditor.stale = true; // drawing now would discard the number being typed
+            } else {
+                render();
+            }
         }
     });
 

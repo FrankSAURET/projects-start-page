@@ -50,6 +50,19 @@ test('moving pins uses the full order, including hidden pins and other pages', (
     assert.equal(some[9].name, 'p9');
 });
 
+test('a pin typed to a position shifts the others, and out-of-range means first or last', () => {
+    const some = ['a', 'b', 'c', 'd', 'e'].map((name, i) => project(name, i, { uri: name, pinned: true }));
+    some.push(project('loose', 9, { uri: 'loose' }));
+    const move = (uri: string, position: number) => list.movePinTo(some, 'recent', uri, position)?.join('');
+    assert.equal(move('e', 2), 'aebcd');
+    assert.equal(move('a', 4), 'bcdae');
+    assert.equal(move('c', 0), 'cabde');
+    assert.equal(move('c', 999), 'abdec');
+    assert.equal(move('c', 3), undefined);
+    assert.equal(move('c', NaN), undefined);
+    assert.equal(move('loose', 1), undefined);
+});
+
 test('sorts by recency, by name with natural numbers, and by location', () => {
     assert.deepEqual(names(list.arrange(projects, { sort: 'recent' })), ['kept', 'zeta', 'Alpha', 'mod2', 'mod10', 'api']);
     assert.deepEqual(names(list.arrange(projects, { sort: 'name-asc' })), ['kept', 'Alpha', 'api', 'mod2', 'mod10', 'zeta']);

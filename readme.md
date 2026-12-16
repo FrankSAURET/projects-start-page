@@ -19,7 +19,7 @@ La page d’accueil intégrée à VS Code ne présente que quelques dossiers ré
 - **Projets ouverts en surbrillance.** Tout projet ouvert dans une fenêtre de VS Code ressort dans la grille comme dans l’arborescence, et la page suit les fenêtres qui s’ouvrent et se ferment.
 - **Recherche** par nom, emplacement, note ou hôte distant, parmi tous les projets récents.
 - **Tri** par date d’ouverture, nom ou emplacement, et **filtres** dans la même liste : masquer les projets introuvables, n’afficher que les épinglés.
-- **Épinglage** des projets en haut de la liste, avec le bouton punaise de chaque carte. Réorganisez-les avec les flèches sur les cartes ; leur ordre est conservé même si VS Code retire un projet de sa liste récente.
+- **Épinglage** des projets en haut de la liste, avec le bouton punaise de chaque carte. Réorganisez-les avec les flèches sur les cartes, ou cliquez sur le numéro d’une carte pour saisir sa nouvelle position ; leur ordre est conservé même si VS Code retire un projet de sa liste récente.
 - **Notes et étiquettes de couleur** sur chaque projet, affichées sur sa carte et prises en compte par la recherche.
 - **Icônes personnalisées** : emoji, texte court ou image. Sinon, l’extension utilise les fichiers `icon.png`, `logo.svg`, `favicon.ico` et similaires trouvés dans le projet.
 - **Projets distants et multi-racines** (SSH, WSL, conteneurs de développement, Codespaces, fichiers `.code-workspace`) rouverts exactement comme ils étaient.
@@ -56,13 +56,14 @@ Un dossier est considéré comme un projet s’il contient des fichiers ou un ma
 | `Entrée` | Ouvrir le projet sélectionné (`Ctrl` + `Entrée` : nouvelle fenêtre) |
 | `P` | Épingler ou désépingler |
 | `Alt` + `Maj` + flèche gauche ou droite | Déplacer un projet épinglé avant ou après le suivant |
+| `N` | Saisir la nouvelle position d’un projet épinglé (`Entrée` : valider, `Échap` : annuler) |
 | `T` | Modifier la note et la couleur |
 | `Suppr` | Retirer des projets récents un projet manquant |
 | `/` | Rechercher |
 
 Faites un clic droit sur un projet pour accéder aux mêmes actions, ainsi qu’à **Afficher dans l’Explorateur de fichiers**, **Choisir une icône...** et **Retirer des éléments récents**. Un clic du milieu ou `Ctrl` + clic ouvre un projet dans une nouvelle fenêtre.
 
-Chaque carte est numérotée sur sa page ; les raccourcis numériques ouvrent uniquement les neuf premières. Après une réorganisation, l’ordre personnalisé des épinglés reste prioritaire sur le tri choisi. Les nouveaux épinglés apparaissent après ceux déjà réorganisés.
+Chaque carte est numérotée sur sa page ; les raccourcis numériques ouvrent uniquement les neuf premières. La position saisie est le rang parmi tous les épinglés, pages et projets masqués compris ; les autres se décalent. Après une réorganisation, l’ordre personnalisé des épinglés reste prioritaire sur le tri choisi. Les nouveaux épinglés apparaissent après ceux déjà réorganisés.
 
 L’engrenage en haut à droite ouvre les paramètres et les liens de commentaires.
 

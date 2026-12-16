@@ -2,6 +2,11 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.8
+
+1. ✅ Position d’un épinglé saisie directement : clic sur le numéro de la carte ou touche `N`. Les autres se décalent (`movePinTo`) ; hors limites = premier ou dernier.
+2. ℹ️ Le nombre saisi est le rang parmi tous les épinglés, pas le numéro affiché dans la page.
+
 # v0.1.0.7
 
 1. ✅ Ordre personnalisé des épinglés (`pinOrder`) : flèches sur les cartes ou `Alt` + `Maj` + flèche gauche/droite. Prioritaire sur le tri, effacé au désépinglage.

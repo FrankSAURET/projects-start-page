@@ -41,14 +41,35 @@
 
     /** Reorder against all pins, including those hidden by search, filters or paging. */
     function movePin(projects, sort, uri, direction) {
-        const pins = arrange(projects, { sort }).filter(project => project.pinned);
-        const index = pins.findIndex(project => project.uri === uri);
+        const uris = pinnedUris(projects, sort);
+        const index = uris.indexOf(uri);
         const next = index + direction;
-        if (index < 0 || ![-1, 1].includes(direction) || next < 0 || next >= pins.length) {
+        if (index < 0 || ![-1, 1].includes(direction) || next < 0 || next >= uris.length) {
             return undefined;
         }
-        [pins[index], pins[next]] = [pins[next], pins[index]];
-        return pins.map(project => project.uri);
+        return movePinTo(projects, sort, uri, next + 1);
+    }
+
+    function pinnedUris(projects, sort) {
+        return arrange(projects, { sort }).filter(project => project.pinned).map(project => project.uri);
+    }
+
+    /**
+     * Put a pin at a 1-based position among all pins; those in between shift by one.
+     * Positions outside the list mean its first or last place. Undefined when nothing moves.
+     */
+    function movePinTo(projects, sort, uri, position) {
+        const uris = pinnedUris(projects, sort);
+        const index = uris.indexOf(uri);
+        if (index < 0 || !Number.isInteger(position)) {
+            return undefined;
+        }
+        const next = Math.min(Math.max(position, 1), uris.length) - 1;
+        if (next === index) {
+            return undefined;
+        }
+        uris.splice(next, 0, ...uris.splice(index, 1));
+        return uris;
     }
 
     function pageCount(total, perPage = DEFAULT_PER_PAGE) {
@@ -89,7 +110,7 @@
         return Math.floor((page * oldPerPage) / newPerPage);
     }
 
-    const api = { DEFAULT_PER_PAGE, matches, arrange, movePin, pageCount, clampPage, pageOf, parseGridSize, rowsThatFit, pageAfterResize };
+    const api = { DEFAULT_PER_PAGE, matches, arrange, pinnedUris, movePin, movePinTo, pageCount, clampPage, pageOf, parseGridSize, rowsThatFit, pageAfterResize };
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = api;
     } else {
