@@ -18,7 +18,7 @@ La page d’accueil intégrée à VS Code ne présente que quelques dossiers ré
 - **Projets récents dans une grille.** Par défaut, trois colonnes de sept projets, étirées sur la hauteur du dossier de projets. Vous pouvez choisir un autre nombre de colonnes et de lignes, ou laisser le nombre de lignes s’adapter à la hauteur.
 - **Projets ouverts en surbrillance.** Tout projet ouvert dans une fenêtre de VS Code ressort dans la grille comme dans l’arborescence, et la page suit les fenêtres qui s’ouvrent et se ferment.
 - **Recherche** par nom, emplacement, note ou hôte distant, parmi tous les projets récents.
-- **Tri** par date d’ouverture, nom ou emplacement, et **filtres** dans la même liste : masquer les projets introuvables, n’afficher que les épinglés.
+- **Tri** par date d’ouverture, nom ou emplacement, et **filtres** avec les deux boutons à côté de la liste : masquer les projets introuvables, n’afficher que les épinglés.
 - **Épinglage** des projets en haut de la liste, avec le bouton punaise de chaque carte. Réorganisez-les avec les flèches sur les cartes, ou cliquez sur le numéro d’une carte pour saisir sa nouvelle position ; leur ordre est conservé même si VS Code retire un projet de sa liste récente.
 - **Notes et étiquettes de couleur** sur chaque projet, affichées sur sa carte et prises en compte par la recherche.
 - **Icônes personnalisées** : emoji, texte court ou image. Sinon, l’extension utilise les fichiers `icon.png`, `logo.svg`, `favicon.ico` et similaires trouvés dans le projet.

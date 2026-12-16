@@ -39,7 +39,9 @@
     function updateRows(items) {
         const pinned = new Set(app.projects.filter(p => p.pinned).map(p => p.uri));
         for (const li of items || allItems()) {
-            rowOf(li).classList.toggle('is-open', app.openKeys.has(li.dataset.key));
+            const isOpen = app.openKeys.has(li.dataset.key);
+            rowOf(li).classList.toggle('is-open', isOpen);
+            rowOf(li).querySelector('.tree-open').textContent = isOpen ? app.data.messages.open : '';
             rowOf(li).setAttribute('data-vscode-context', JSON.stringify(Object.assign({
                 webviewSection: 'project',
                 pinned: pinned.has(li.dataset.uri),

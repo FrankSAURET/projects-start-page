@@ -2,6 +2,17 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.10
+
+1. ✅ Remarques de relecture des PR 1 et 2 traitées, reportées sur les trois branches.
+2. ✅ Les deux filtres sortent de la liste de tri : deux boutons à bascule à côté. `showPicker()` est interdit dans une webview (origine croisée), les flèches de la liste étaient donc mortes au clavier.
+3. ✅ Boutons de la carte active accessibles avec `Tab` ; `Entrée` et `Espace` actionnent le bouton au lieu d’ouvrir le projet.
+4. ✅ Fenêtres ouvertes : fichier renouvelé toutes les 30 s, périmé après 2 min (plantage, numéro de processus réattribué). La page n’est mise à jour que si l’ensemble change.
+5. ✅ Contraste d’au moins 4,5:1 sur toute couleur `iconBackground` ; repli noir ou blanc sur les tons moyens.
+6. ✅ Disposition selon la largeur du conteneur (`@container`) et non de la fenêtre ; grille vide masquée.
+7. ✅ État « Ouvert » lu par les lecteurs d’écran dans l’arborescence ; `lang` = `en` sans traduction chargée ; titre d’onglet traduit.
+8. ℹ️ Une fenêtre qui tourne encore avec une version précédente ne renouvelle pas son fichier : la recharger.
+
 # v0.1.0.9
 
 1. ✅ Numéro saisissable sur toutes les cartes : sur un projet non épinglé, la position l’épingle à cet endroit (avant, le clic ouvrait le projet).
