@@ -238,14 +238,14 @@
 				"projectsStartPage.layout.maxWidth": {
 					"type": "string",
 					"default": "1280px",
-					"pattern": "^s*d+(.d+)?s*(px|%)?s*$",
+					"pattern": "^\\s*\\d+(\\.\\d+)?\\s*(px|%)?\\s*$",
 					"patternErrorMessage": "%setting.layout.widthError%",
 					"markdownDescription": "%setting.layout.maxWidth%"
 				},
 				"projectsStartPage.layout.maxHeight": {
 					"type": "string",
 					"default": "720px",
-					"pattern": "^s*d+(.d+)?s*(px|%)?s*$",
+					"pattern": "^\\s*\\d+(\\.\\d+)?\\s*(px|%)?\\s*$",
 					"patternErrorMessage": "%setting.layout.heightError%",
 					"markdownDescription": "%setting.layout.maxHeight%"
 				},

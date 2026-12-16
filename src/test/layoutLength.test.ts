@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import * as assert from 'node:assert/strict';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { parseLength, toPixels } from '../layoutLength';
 
 const fallback = { amount: 720, unit: 'px' } as const;
@@ -17,6 +19,20 @@ test('keeps values within bounds and falls back on nonsense', () => {
     assert.deepEqual(parseLength('2%', fallback, 240, 3000), { amount: 10, unit: '%' });
     for (const bad of ['', 'big', '-5px', '12em', undefined, null]) {
         assert.deepEqual(parseLength(bad, fallback, 240, 3000), fallback, String(bad));
+    }
+});
+
+test('the settings patterns in package.json accept valid sizes, defaults included', () => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../../package.json'), 'utf8'));
+    for (const name of ['maxWidth', 'maxHeight']) {
+        const setting = manifest.contributes.configuration.properties[`projectsStartPage.layout.${name}`];
+        const pattern = new RegExp(setting.pattern);
+        for (const good of [setting.default, '900', '900px', '90%', ' 85.5 % ']) {
+            assert.match(good, pattern, name);
+        }
+        for (const bad of ['', 'big', '-5px', '12em', 'd']) {
+            assert.doesNotMatch(bad, pattern, name);
+        }
     }
 });
 
