@@ -1,4 +1,4 @@
-// Recent projects: a configurable grid (3 columns of 5 by default) with search, sort, paging, pins, notes and keyboard control.
+// Recent projects: a configurable grid (3 columns of 7 by default) with search, sort, paging, pins, notes and keyboard control.
 (function () {
     'use strict';
 
