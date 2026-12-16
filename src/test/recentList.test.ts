@@ -38,7 +38,7 @@ test('custom pin order overrides the selected sort, while new pins follow it', (
     assert.deepEqual(names(list.arrange(some, { sort: 'recent' })), ['second', 'first', 'new-a', 'new-b', 'unpinned']);
 });
 
-test('moving pins uses the full order, including hidden pins and other pages', () => {
+test('moving pins uses the full order, including missing pins and other pages', () => {
     const some = Array.from({ length: 15 }, (_, i) =>
         project(`p${i}`, i, { uri: `p${i}`, pinned: true, missing: i === 9 }));
     const moved = list.movePin(some, 'recent', 'p10', -1);
@@ -67,12 +67,12 @@ test('a pin typed to a position shifts the others, and out-of-range means first 
     assert.deepEqual(list.movePinTo([project('x', 0, { uri: 'x' })], 'recent', 'x', 3), ['x']);
 });
 
-test('a typed position counts only the pins on screen, and hidden ones are kept', () => {
+test('a typed position counts missing pins too, as they stay on screen', () => {
     const some = ['a', 'b', 'c', 'd'].map((name, i) => project(name, i, { uri: name, pinned: true, missing: name === 'b' }));
-    const move = (uri: string, position: number) => list.movePinTo(some, 'recent', uri, position, true)?.join('');
-    assert.equal(move('d', 2), 'abdc');
-    assert.equal(move('a', 3), 'bcda');
-    assert.equal(move('c', 2), undefined);
+    const move = (uri: string, position: number) => list.movePinTo(some, 'recent', uri, position)?.join('');
+    assert.equal(move('d', 2), 'adbc');
+    assert.equal(move('a', 3), 'bcad');
+    assert.equal(move('b', 2), undefined);
 });
 
 test('sorts by recency, by name with natural numbers, and by location', () => {
@@ -91,7 +91,7 @@ test('search matches name, location, note and remote label; every word must matc
     assert.deepEqual(names(list.arrange(projects, { query: 'ALPHA' })), ['Alpha']);
 });
 
-test('filters hide missing projects (pinned too) and keep only pinned ones, alone or with a search', () => {
+test('filters hide missing projects (never pinned ones) and keep only pinned ones, alone or with a search', () => {
     const some = [
         project('here', 0),
         project('gone', 1, { missing: true }),
@@ -99,9 +99,9 @@ test('filters hide missing projects (pinned too) and keep only pinned ones, alon
         project('kept-gone', 3, { pinned: true, missing: true })
     ];
     assert.deepEqual(names(list.arrange(some, {})), ['kept', 'kept-gone', 'here', 'gone']);
-    assert.deepEqual(names(list.arrange(some, { hideMissing: true })), ['kept', 'here']);
+    assert.deepEqual(names(list.arrange(some, { hideMissing: true })), ['kept', 'kept-gone', 'here']);
     assert.deepEqual(names(list.arrange(some, { pinnedOnly: true })), ['kept', 'kept-gone']);
-    assert.deepEqual(names(list.arrange(some, { hideMissing: true, pinnedOnly: true })), ['kept']);
+    assert.deepEqual(names(list.arrange(some, { hideMissing: true, pinnedOnly: true })), ['kept', 'kept-gone']);
     assert.deepEqual(names(list.arrange(some, { pinnedOnly: true, query: 'gone' })), ['kept-gone']);
 });
 
