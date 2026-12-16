@@ -20,7 +20,7 @@
   "setting.newWindow.modifier": "Ctrl+clic (Cmd+clic sur macOS)",
   "setting.newWindow.middle": "Clic avec le bouton du milieu",
   "setting.newWindowTriggers": "Façons d’ouvrir un projet dans une nouvelle fenêtre depuis la page d’accueil. Maj+1-9 et le menu contextuel restent toujours disponibles.",
-  "setting.recent.hideMissing": "Masquer les projets récents dont le dossier est introuvable, même épinglés. Réglable aussi dans la liste de tri au-dessus des projets récents.",
+  "setting.recent.hideMissing": "Masquer les projets récents dont le dossier est introuvable. Les projets épinglés restent toujours affichés. Réglable aussi dans la liste de tri au-dessus des projets récents.",
   "setting.recent.pinnedOnly": "N’afficher que les projets épinglés parmi les projets récents. Réglable aussi dans la liste de tri au-dessus des projets récents.",
   "setting.grid.columns": "Nombre de colonnes dans la grille des projets récents.",
   "setting.grid.rows": "Nombre de lignes dans la grille des projets récents. `auto` adapte la grille à la hauteur du dossier de projets (voir `#projectsStartPage.layout.maxHeight#`) : le nombre de projets par page dépend donc de la taille de la fenêtre et de `#projectsStartPage.grid.columns#`. Les touches 1-9 ouvrent les cartes numérotées de 1 à 9, depuis n’importe quelle page.",

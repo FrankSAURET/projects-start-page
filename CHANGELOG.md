@@ -11,7 +11,7 @@
 - Nouveaux paramètres `layout.marginLeft` et `layout.marginRight` : marges gauche et droite de la page, en pixels ou en pourcentage. Par défaut (`auto`), la page reste centrée comme avant.
 - Nouvelle valeur `fill` (par défaut) de `layout.recentAlign` : les cartes s’étirent sur la hauteur du dossier de projets.
 - Nouveau paramètre `iconBackground` : couleur sous les icônes des cartes. Blanc par défaut, pour que les icônes sombres restent visibles ; `auto` rétablit la couleur du thème.
-- Deux boutons de filtre à côté de la liste de tri des projets récents : « Masquer les introuvables » et « Épinglés seulement ». Ils correspondent aux nouveaux paramètres `recent.hideMissing` et `recent.pinnedOnly`, désactivés par défaut.
+- Deux boutons de filtre à côté de la liste de tri des projets récents : « Masquer les introuvables » et « Épinglés seulement ». Ils correspondent aux nouveaux paramètres `recent.hideMissing` et `recent.pinnedOnly`, désactivés par défaut. Un projet épinglé reste toujours affiché, même si son dossier est introuvable (lecteur débranché, par exemple) ou s’il n’a pas été ouvert depuis longtemps.
 - Bouton « maison » à gauche de la barre d’état : ouvre la page d’accueil à tout moment, même avec un projet ouvert. Le nouveau paramètre `statusBar.show` permet de le masquer.
 - Projets épinglés réorganisables, avec les flèches de chaque carte ou `Alt` + `Maj` + flèche gauche ou droite. Un clic sur le numéro de la carte (ou la touche `N`) permet de saisir directement la nouvelle position ; les autres projets se décalent, et un projet non épinglé le devient. L’ordre choisi est conservé et passe avant le tri.
 

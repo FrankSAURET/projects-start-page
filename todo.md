@@ -2,6 +2,13 @@
 
 1. ⬜ Refaire les captures d’écran du readme (nouvelle mise en page) avant publication.
 
+# v0.1.0.12
+
+1. ✅ Un épinglé ne sort plus de l’affichage : `recent.hideMissing` ne masque plus que les projets non épinglés (avant, un lecteur absent faisait disparaître la carte).
+2. ✅ `pinnedUris` et `movePinTo` n’ont plus à tenir compte d’épinglés masqués : paramètre `hideMissing` retiré.
+3. ℹ️ Ancienneté : déjà couverte, les épinglés sont enregistrés par l’extension et réinjectés quand VS Code les oublie (`buildProjectViews`).
+4. ℹ️ Fait sur `main` seulement, pas reporté sur les branches des PR.
+
 # v0.1.0.11
 
 1. ✅ Numérotation des cartes continue d’une page à l’autre, au lieu de repartir à 1.

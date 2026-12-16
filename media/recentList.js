@@ -28,18 +28,18 @@
 
     /**
      * Filters (search, hideMissing, pinnedOnly), then sorts with pinned projects first;
-     * never mutates the input.
+     * never mutates the input. hideMissing spares pins: an unplugged drive must not make them vanish.
      */
     function arrange(projects, options) {
         const { query = '', sort, hideMissing = false, pinnedOnly = false } = options || {};
         const compare = COMPARERS[sort] || COMPARERS.recent;
         return projects
-            .filter(p => !(hideMissing && p.missing) && !(pinnedOnly && !p.pinned) && matches(p, query))
+            .filter(p => !(hideMissing && p.missing && !p.pinned) && !(pinnedOnly && !p.pinned) && matches(p, query))
             .sort((a, b) => (Number(b.pinned) - Number(a.pinned)) ||
                 (a.pinned ? ((a.pinOrder ?? Infinity) - (b.pinOrder ?? Infinity)) || compare(a, b) : compare(a, b)));
     }
 
-    /** Reorder against all pins, including those hidden by search, filters or paging. */
+    /** Reorder against all pins, including those hidden by search or paging. */
     function movePin(projects, sort, uri, direction) {
         const uris = pinnedUris(projects, sort);
         const index = uris.indexOf(uri);
@@ -51,27 +51,23 @@
         return uris;
     }
 
-    /** Pins in display order; with hideMissing, only those the page shows. */
-    function pinnedUris(projects, sort, hideMissing = false) {
-        return arrange(projects, { sort, hideMissing }).filter(project => project.pinned).map(project => project.uri);
+    /** Pins in display order. */
+    function pinnedUris(projects, sort) {
+        return arrange(projects, { sort }).filter(project => project.pinned).map(project => project.uri);
     }
 
     /**
-     * Put a project at a 1-based position among the pins the page shows; the next ones shift.
+     * Put a project at a 1-based position among the pins; the next ones shift.
      * A project that is not pinned yet joins them. Positions outside the list mean its first or
-     * last place. Returns every pin, hidden ones included, or undefined when nothing moves.
+     * last place. Returns every pin, or undefined when nothing moves.
      */
-    function movePinTo(projects, sort, uri, position, hideMissing = false) {
+    function movePinTo(projects, sort, uri, position) {
         if (!Number.isInteger(position) || !projects.some(project => project.uri === uri)) {
             return undefined;
         }
         const before = pinnedUris(projects, sort);
         const others = before.filter(other => other !== uri);
-        const shown = pinnedUris(projects, sort, hideMissing).filter(other => other !== uri);
-        const next = Math.max(position, 1) - 1;
-        // Placed against a pin on screen, so hidden ones do not offset the number typed
-        const at = next < shown.length ? others.indexOf(shown[next])
-            : shown.length ? others.indexOf(shown[shown.length - 1]) + 1 : 0;
+        const at = Math.max(position, 1) - 1; // slice clamps positions past the end
         const after = [...others.slice(0, at), uri, ...others.slice(at)];
         return after.length === before.length && after.every((other, i) => other === before[i]) ? undefined : after;
     }

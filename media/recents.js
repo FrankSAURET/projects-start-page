@@ -262,7 +262,7 @@
     }
 
     function positionLabel(p) {
-        const pins = L.pinnedUris(app.projects, sort, filters.hideMissing).length;
+        const pins = L.pinnedUris(app.projects, sort).length;
         return p.pinned ? messages.pinPosition.replace('{0}', pins) : messages.pinAtPosition.replace('{0}', pins + 1);
     }
 
@@ -279,7 +279,7 @@
         input.type = 'text';
         input.inputMode = 'numeric';
         input.maxLength = 4;
-        input.value = p.pinned ? String(L.pinnedUris(app.projects, sort, filters.hideMissing).indexOf(p.uri) + 1) : '';
+        input.value = p.pinned ? String(L.pinnedUris(app.projects, sort).indexOf(p.uri) + 1) : '';
         input.title = positionLabel(p);
         input.setAttribute('aria-label', input.title);
 
@@ -292,7 +292,7 @@
             closePositionEditor();
             cardEl.focus();
             if (e.key === 'Enter' && /^\d+$/.test(text)) {
-                reorder(p, L.movePinTo(app.projects, sort, p.uri, Number(text), filters.hideMissing));
+                reorder(p, L.movePinTo(app.projects, sort, p.uri, Number(text)));
             }
         });
         input.addEventListener('blur', closePositionEditor);
